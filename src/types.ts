@@ -19,7 +19,8 @@ export interface Project {
   repoUrl?: string;
   demoUrl?: string;
   liveUrl?: string;
-  reportUrl?: string;
+  // One URL for both languages, or one per language
+  reportUrl?: string | Localized;
   // Short bullets for "Featured Projects" on the Home; projects with highlights are the featured ones
   highlights?: Record<Lang, string[]>;
 }

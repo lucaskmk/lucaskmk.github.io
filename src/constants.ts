@@ -83,6 +83,34 @@ export const PROJECTS: Project[] = [
     }
   },
   {
+    title: { en: "Auditing Viral Trading Strategies on B3", pt: "Auditoria de Estratégias de Trading Virais na B3" },
+    description: {
+      en: "IEEE-format paper that tests 47 variants of 11 trading rules popular on social media (Turnaround Tuesday, three down days, RSI(2), IBS and others) on the BOVA11 ETF from 2009 to 2025 and on 15 B3 stocks. A cascade removes one hidden assumption at a time (execution at the same close that generates the signal, no costs, comparison with the CDI and income tax), and White's Reality Check and Hansen's SPA test correct for testing many rules at once.",
+      pt: "Artigo em formato IEEE que testa 47 variantes de 11 regras de trading populares nas redes sociais (Turnaround Tuesday, três quedas seguidas, RSI(2), IBS e outras) no ETF BOVA11, de 2009 a 2025, e em 15 ações da B3. Uma cascata retira uma suposição escondida por vez (execução no mesmo fechamento que gera o sinal, ausência de custos, comparação com o CDI e IR), e o Reality Check de White e o teste SPA de Hansen corrigem para o fato de muitas regras terem sido testadas ao mesmo tempo."
+    },
+    areas: ['data'],
+    tags: ["Python", "Quant Finance", "Backtesting", "Statistics"],
+    date: "2026",
+    reportUrl: {
+      en: "images/projects/artigo-estrategias-virais-b3-en.pdf",
+      pt: "images/projects/artigo-estrategias-virais-b3-pt.pdf"
+    },
+    highlights: {
+      en: [
+        "SPA p-value rises from 0.007 (social media setup) to 0.49 with costs and next-open execution.",
+        "In the 15-stock panel, rejections fall from 15 to 2, consistent with chance.",
+        "Reversal gains sit in the overnight gap after the signal, out of reach at the close.",
+        "In-house simulation engine validated against backtrader."
+      ],
+      pt: [
+        "O p-valor do SPA sobe de 0,007 (condições das redes) para 0,49 com custos e execução na abertura seguinte.",
+        "No painel de 15 ações, as rejeições caem de 15 para 2, compatível com o acaso.",
+        "Nas regras de reversão, o ganho está no gap da noite seguinte, fora do alcance de quem decide no fechamento.",
+        "Motor de simulação próprio, validado contra o backtrader."
+      ]
+    }
+  },
+  {
     title: { en: "Portfolio Optimization with HRP/HERC", pt: "Otimização de Portfólio com HRP/HERC" },
     description: {
       en: "Hierarchical Risk Parity and Hierarchical Equal Risk Contribution allocation with a backtesting pipeline comparing them to Equal-Weight and Buy & Hold (Sharpe, Sortino, Maximum Drawdown).",
@@ -435,7 +463,7 @@ export const CERTIFICATES: Certificate[] = [
 ];
 
 export const RESUME_EN: ResumeContent = {
-  profile: "I'm a student at Insper, where I study Computer Engineering, and I'm currently a Process and Data Engineering intern at Neria Energia. I've built several projects across different areas of technology. I'm most interested in cloud development, data analysis, cybersecurity, and delivering complete solutions from start to finish. One of the projects I'm proudest of is the churn prediction solution I built at the Databricks Hackathon, from the model all the way to an interface for managers. I also built CloudPay, a fully serverless payments platform on AWS (Lambda, SQS and DynamoDB) tested under load with 100 concurrent users, and FinRAG, a RAG pipeline that answers questions about financial reports using a local LLM. In quantitative finance, I did a portfolio optimization study with HRP and HERC, comparing the results with equal weight and buy and hold strategies. I hold Google's Cybersecurity Professional Certificate. I'm disciplined and curious, fluent in English, and comfortable explaining technical decisions to people outside the field, something I put into practice in my Triage System, which turns an organization's network analysis into clear diagnoses for decision makers.",
+  profile: "I'm a student at Insper, where I study Computer Engineering, and I'm currently a Process and Data Engineering intern at Neria Energia. I've built several projects across different areas of technology. I'm most interested in cloud development, data analysis, cybersecurity, and delivering complete solutions from start to finish. One of the projects I'm proudest of is the churn prediction solution I built at the Databricks Hackathon, from the model all the way to an interface for managers. I also built CloudPay, a fully serverless payments platform on AWS (Lambda, SQS and DynamoDB) tested under load with 100 concurrent users, and FinRAG, a RAG pipeline that answers questions about financial reports using a local LLM. In quantitative finance, I did a portfolio optimization study with HRP and HERC and wrote a paper auditing viral trading strategies on B3, showing that none survive costs, realistic execution and multiple-testing correction. I hold Google's Cybersecurity Professional Certificate. I'm disciplined and curious, fluent in English, and comfortable explaining technical decisions to people outside the field, something I put into practice in my Triage System, which turns an organization's network analysis into clear diagnoses for decision makers.",
   education: [
     { school: "Insper", detail: "Computer Engineering (2023 – 2028)" },
     { school: "Colégio Visconde de Porto Seguro (Panamby)", detail: "English and German courses" }
@@ -461,7 +489,7 @@ export const RESUME_EN: ResumeContent = {
 };
 
 export const RESUME_PT: ResumeContent = {
-  profile: "Sou aluno do Insper, onde curso Engenharia da Computação, e atualmente sou estagiário de Engenharia de Processos e Dados na Neria Energia. Já desenvolvi vários projetos em diferentes áreas da tecnologia. Tenho mais interesse em desenvolvimento em nuvem, análise de dados, cibersegurança e em entregar soluções de ponta a ponta. Um dos projetos de que mais me orgulho é a solução de predição de churn que criei no Hackathon Databricks, do modelo até a interface para gestores. Também desenvolvi o CloudPay, uma plataforma de pagamentos 100% serverless na AWS (Lambda, SQS e DynamoDB) testada com 100 usuários simultâneos, e o FinRAG, um pipeline de RAG que responde perguntas sobre relatórios financeiros com um LLM local. Em finanças quantitativas, fiz um estudo de otimização de portfólio com HRP e HERC, comparando os resultados com estratégias de pesos iguais e buy and hold. Tenho o Certificado Profissional de Cibersegurança do Google. Sou disciplinado e curioso, fluente em inglês e tenho facilidade para explicar decisões técnicas para quem não é da área, algo que coloquei em prática no meu Sistema de Triagem, que transforma a análise da rede de uma organização em diagnósticos claros para quem toma as decisões.",
+  profile: "Sou aluno do Insper, onde curso Engenharia da Computação, e atualmente sou estagiário de Engenharia de Processos e Dados na Neria Energia. Já desenvolvi vários projetos em diferentes áreas da tecnologia. Tenho mais interesse em desenvolvimento em nuvem, análise de dados, cibersegurança e em entregar soluções de ponta a ponta. Um dos projetos de que mais me orgulho é a solução de predição de churn que criei no Hackathon Databricks, do modelo até a interface para gestores. Também desenvolvi o CloudPay, uma plataforma de pagamentos 100% serverless na AWS (Lambda, SQS e DynamoDB) testada com 100 usuários simultâneos, e o FinRAG, um pipeline de RAG que responde perguntas sobre relatórios financeiros com um LLM local. Em finanças quantitativas, fiz um estudo de otimização de portfólio com HRP e HERC e um artigo que audita estratégias de trading virais na B3, mostrando que nenhuma sobrevive a custos, execução realista e correção para múltiplos testes. Tenho o Certificado Profissional de Cibersegurança do Google. Sou disciplinado e curioso, fluente em inglês e tenho facilidade para explicar decisões técnicas para quem não é da área, algo que coloquei em prática no meu Sistema de Triagem, que transforma a análise da rede de uma organização em diagnósticos claros para quem toma as decisões.",
   education: [
     { school: "Insper", detail: "Engenharia da Computação (2023 – 2028)" },
     { school: "Colégio Visconde de Porto Seguro (Panamby)", detail: "Cursos de Inglês e Alemão" }

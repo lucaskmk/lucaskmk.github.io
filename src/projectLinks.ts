@@ -21,7 +21,7 @@ export function projectLinks(project: Project, lang: Lang = 'en') {
     ['code', project.repoUrl],
     ['demo', project.demoUrl],
     ['live', project.liveUrl],
-    ['report', project.reportUrl],
+    ['report', typeof project.reportUrl === 'object' ? project.reportUrl[lang] : project.reportUrl],
   ];
   return urls
     .filter((entry): entry is [LinkKind, string] => Boolean(entry[1]))
