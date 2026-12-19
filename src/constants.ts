@@ -329,6 +329,19 @@ export const CERTIFICATES: Certificate[] = [
     fullImage: "images/certificates/AWS_Academy_Cloud_Foundations.jpg"
   },
   {
+    id: 14,
+    title: "Model Context Protocol: Advanced Topics",
+    description: {
+      en: "Anthropic course on building production MCP servers: sampling, progress notifications, roots, and choosing between stdio and HTTP transports.",
+      pt: "Curso da Anthropic sobre servidores MCP em produção: sampling, notificações de progresso, roots e a escolha entre os transportes stdio e HTTP."
+    },
+    image: "images/certificates/Anthropic_MCP_Advanced_Topics.png",
+    thumb: "images/certificates/thumbs/Anthropic_MCP_Advanced_Topics-card.jpg",
+    url: "https://academy.claude.com/verify/0e7b559a81673a3b6adbd8e52f4cd143",
+    category: 'AI',
+    fullImage: "images/certificates/Anthropic_MCP_Advanced_Topics.png"
+  },
+  {
     id: 13,
     title: "Claude Code in Action",
     description: {
@@ -338,8 +351,34 @@ export const CERTIFICATES: Certificate[] = [
     image: "images/certificates/Anthropic_Claude_Code_in_Action.png",
     thumb: "images/certificates/thumbs/Anthropic_Claude_Code_in_Action-card.jpg",
     url: "images/certificates/Anthropic_Claude_Code_in_Action.pdf",
-    category: 'Programming',
+    category: 'AI',
     fullImage: "images/certificates/Anthropic_Claude_Code_in_Action.png"
+  },
+  {
+    id: 15,
+    title: "Claude Code 101",
+    description: {
+      en: "Anthropic course on the fundamentals of Claude Code: the explore, plan, code and commit workflow, context management, subagents, hooks and MCP.",
+      pt: "Curso da Anthropic sobre os fundamentos do Claude Code: fluxo de explorar, planejar, programar e commitar, gestão de contexto, subagentes, hooks e MCP."
+    },
+    image: "images/certificates/Anthropic_Claude_Code_101.png",
+    thumb: "images/certificates/thumbs/Anthropic_Claude_Code_101-card.jpg",
+    url: "https://academy.claude.com/verify/5e4215173744abfbfe40ca50ab58c6c7",
+    category: 'AI',
+    fullImage: "images/certificates/Anthropic_Claude_Code_101.png"
+  },
+  {
+    id: 16,
+    title: "AI Fluency for Builders",
+    description: {
+      en: "Anthropic course on building with AI responsibly: deciding what to delegate, writing precise specs, defining tests and reviewing what AI builds.",
+      pt: "Curso da Anthropic sobre construir com IA de forma responsável: decidir o que delegar, escrever especificações precisas, definir testes e revisar o que a IA cria."
+    },
+    image: "images/certificates/Anthropic_AI_Fluency_for_Builders.png",
+    thumb: "images/certificates/thumbs/Anthropic_AI_Fluency_for_Builders-card.jpg",
+    url: "https://academy.claude.com/verify/90f356499182ec158aa8f904cdefec2e",
+    category: 'AI',
+    fullImage: "images/certificates/Anthropic_AI_Fluency_for_Builders.png"
   },
   {
     id: 12,
@@ -414,6 +453,32 @@ export const CERTIFICATES: Certificate[] = [
     category: 'Cybersecurity'
   },
   {
+    id: 17,
+    title: "Introduction to Claude Cowork",
+    description: {
+      en: "Anthropic course on handing off tasks to Claude Cowork, reusing processes with projects, skills and plugins, and limiting what Claude can access.",
+      pt: "Curso da Anthropic sobre delegar tarefas ao Claude Cowork, reaproveitar processos com projetos, skills e plugins e limitar o que o Claude pode acessar."
+    },
+    image: "images/certificates/Anthropic_Introduction_to_Claude_Cowork.png",
+    thumb: "images/certificates/thumbs/Anthropic_Introduction_to_Claude_Cowork-card.jpg",
+    url: "https://academy.claude.com/verify/dc6cfedbc6068876047d9a27a7b12285",
+    category: 'AI',
+    fullImage: "images/certificates/Anthropic_Introduction_to_Claude_Cowork.png"
+  },
+  {
+    id: 18,
+    title: "Claude 101",
+    description: {
+      en: "Anthropic introductory course on using Claude at work: prompting, projects, artifacts, skills and connected tools.",
+      pt: "Curso introdutório da Anthropic sobre usar o Claude no trabalho: prompts, projetos, artefatos, skills e ferramentas conectadas."
+    },
+    image: "images/certificates/Anthropic_Claude_101.png",
+    thumb: "images/certificates/thumbs/Anthropic_Claude_101-card.jpg",
+    url: "https://academy.claude.com/verify/d878746a55636f22830f4108c7ca8ad4",
+    category: 'AI',
+    fullImage: "images/certificates/Anthropic_Claude_101.png"
+  },
+  {
     id: 5,
     title: "AWS Discovery Day",
     description: {
@@ -450,6 +515,30 @@ export const CERTIFICATES: Certificate[] = [
     category: 'Programming'
   },
   {
+    id: 19,
+    title: "MATLAB Onramp",
+    description: {
+      en: "MathWorks introductory course on MATLAB: commands, vectors and matrices, plotting and basic programming.",
+      pt: "Curso introdutório da MathWorks sobre MATLAB: comandos, vetores e matrizes, gráficos e programação básica."
+    },
+    image: "images/certificates/MathWorks_MATLAB_Onramp.png",
+    thumb: "images/certificates/thumbs/MathWorks_MATLAB_Onramp-card.jpg",
+    url: "#",
+    category: 'Programming'
+  },
+  {
+    id: 20,
+    title: "Simulink Onramp",
+    description: {
+      en: "MathWorks introductory course on Simulink: building, editing and simulating block diagram models.",
+      pt: "Curso introdutório da MathWorks sobre Simulink: criação, edição e simulação de modelos em diagramas de blocos."
+    },
+    image: "images/certificates/MathWorks_Simulink_Onramp.png",
+    thumb: "images/certificates/thumbs/MathWorks_Simulink_Onramp-card.jpg",
+    url: "#",
+    category: 'Programming'
+  },
+  {
     id: 3,
     title: "C Intermediate",
     description: {
@@ -479,8 +568,8 @@ export const RESUME_EN: ResumeContent = {
   ],
   skills: [
     { category: "Languages", visible: 4, items: ["Python", "C", "Java", "SQL (MySQL · SQLite)", "C++", "JavaScript", "TypeScript", "C#", "VHDL", "Assembly (MIPS)"] },
-    { category: "Tools & Environment", items: ["Git", "Docker", "Linux Shell", "AWS Console", "Valgrind", "GDB"] },
-    { category: "Data Science & AI", hiddenOnDesktop: 6, items: ["Pandas", "NumPy", "RAG", "LLMs", "Databricks", "ML Pipelines", "Feature Engineering", "Matplotlib", "Seaborn", "UMAP", "Algorithm Analysis (O, Ω, Θ)", "Scikit-learn", "EDA", "SciPy", "PCA", "t-SNE", "ChromaDB"] },
+    { category: "Tools & Environment", items: ["Git", "Docker", "Linux Shell", "Claude Code", "AWS Console", "Valgrind", "GDB", "MATLAB / Simulink"] },
+    { category: "Data Science & AI", hiddenOnDesktop: 7, items: ["Pandas", "NumPy", "RAG", "LLMs", "MCP", "Databricks", "ML Pipelines", "Feature Engineering", "Matplotlib", "Seaborn", "UMAP", "Algorithm Analysis (O, Ω, Θ)", "Scikit-learn", "EDA", "SciPy", "PCA", "t-SNE", "ChromaDB"] },
     { category: "Web & Backend", hiddenOnDesktop: 0, items: ["FastAPI", "Django REST", "Node.js", "React (Vite)", "REST/JSON", "SQLAlchemy", "NoSQL", "Next.js", "Process Management"] },
     { category: "Cloud & DevOps", items: ["AWS (Lambda · SQS · DynamoDB · S3 · CloudWatch)", "MAAS", "Kubernetes", "OpenStack", "Prometheus", "Grafana", "Terraform (IaC)", "Juju", "Bare-metal Provisioning"] },
     { category: "Cybersecurity", items: ["Cloudflare WAF", "Wazuh (SIEM)", "Zabbix", "Fail2ban", "OWASP ZAP", "Risk Management", "Network Security", "Linux (Kali)", "Threats & Vulnerabilities", "Python Automation"] },
@@ -505,8 +594,8 @@ export const RESUME_PT: ResumeContent = {
   ],
   skills: [
     { category: "Linguagens", visible: 4, items: ["Python", "C", "Java", "SQL (MySQL · SQLite)", "C++", "JavaScript", "TypeScript", "C#", "VHDL", "Assembly (MIPS)"] },
-    { category: "Ferramentas e Ambiente", items: ["Git", "Docker", "Linux Shell", "Console da AWS", "Valgrind", "GDB"] },
-    { category: "Ciência de Dados & IA", hiddenOnDesktop: 6, items: ["Pandas", "NumPy", "RAG", "LLMs", "Databricks", "Pipelines de ML", "Feature Engineering", "Matplotlib", "Seaborn", "UMAP", "Análise de Algoritmos (O, Ω, Θ)", "Scikit-learn", "EDA", "SciPy", "PCA", "t-SNE", "ChromaDB"] },
+    { category: "Ferramentas e Ambiente", items: ["Git", "Docker", "Linux Shell", "Claude Code", "Console da AWS", "Valgrind", "GDB", "MATLAB / Simulink"] },
+    { category: "Ciência de Dados & IA", hiddenOnDesktop: 7, items: ["Pandas", "NumPy", "RAG", "LLMs", "MCP", "Databricks", "Pipelines de ML", "Feature Engineering", "Matplotlib", "Seaborn", "UMAP", "Análise de Algoritmos (O, Ω, Θ)", "Scikit-learn", "EDA", "SciPy", "PCA", "t-SNE", "ChromaDB"] },
     { category: "Web & Backend", hiddenOnDesktop: 0, items: ["FastAPI", "Django REST", "Node.js", "React (Vite)", "REST/JSON", "SQLAlchemy", "NoSQL", "Next.js", "Gerenciamento de Processos"] },
     { category: "Nuvem & DevOps", items: ["AWS (Lambda · SQS · DynamoDB · S3 · CloudWatch)", "MAAS", "Kubernetes", "OpenStack", "Prometheus", "Grafana", "Terraform (IaC)", "Juju", "Provisionamento Bare-metal"] },
     { category: "Cibersegurança", items: ["Cloudflare WAF", "Wazuh (SIEM)", "Zabbix", "Fail2ban", "OWASP ZAP", "Gestão de Riscos", "Segurança de Redes", "Linux (Kali)", "Ameaças e Vulnerabilidades", "Automação com Python"] },

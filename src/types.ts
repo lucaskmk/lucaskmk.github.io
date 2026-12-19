@@ -32,7 +32,7 @@ export interface Certificate {
   description: Localized;
   image: string;
   url: string;
-  category: 'Cybersecurity' | 'Programming' | 'Cloud' | 'Data';
+  category: 'Cybersecurity' | 'AI' | 'Programming' | 'Cloud' | 'Data';
   badge?: boolean;
   // Lighter copy of `image` for the card; the lightbox keeps the original
   thumb?: string;

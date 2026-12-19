@@ -139,7 +139,7 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, index, lang, on
 
 const VIEW_BUTTON_CLASS = "inline-flex px-5 py-2.5 md:px-6 md:py-3 card-block border border-white/10 rounded-xl font-bold text-white text-xs md:text-base items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all shadow-sm";
 
-const CATEGORIES = ['All', 'Cybersecurity', 'Programming', 'Cloud', 'Data'] as const;
+const CATEGORIES = ['All', 'Cybersecurity', 'AI', 'Programming', 'Cloud', 'Data'] as const;
 
 type Category = typeof CATEGORIES[number];
 
@@ -150,6 +150,7 @@ const isCategory = (value: string | null): value is Category =>
 const CATEGORY_LABELS: Record<Category, Record<Lang, string>> = {
   All: { en: 'All', pt: 'Todos' },
   Cybersecurity: { en: 'Cybersecurity', pt: 'Cibersegurança' },
+  AI: { en: 'AI', pt: 'IA' },
   Programming: { en: 'Programming', pt: 'Programação' },
   Cloud: { en: 'Cloud', pt: 'Nuvem' },
   Data: { en: 'Data', pt: 'Dados' },
