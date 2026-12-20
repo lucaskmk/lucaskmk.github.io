@@ -18,6 +18,8 @@ const NAV_LINKS = [
 export default function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const [lang] = useLang();
+  // A project page keeps "Projects" marked
+  const isCurrent = (path: string) => location.pathname === path || (path !== '/' && location.pathname.startsWith(`${path}/`));
 
   // Layout effect: reset the scroll before the new page paints, so it doesn't jump
   React.useLayoutEffect(() => {
@@ -65,7 +67,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   to={link.path}
                   onClick={() => handleNavClick(link.path)}
                   className={`text-sm font-medium transition-colors hover:text-white ${
-                    location.pathname === link.path ? 'text-white' : 'text-neutral-400'
+                    isCurrent(link.path) ? 'text-white' : 'text-neutral-400'
                   }`}
                 >
                   {link.name[lang]}
@@ -97,7 +99,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="w-full max-w-sm p-1.5 rounded-2xl flex justify-between items-center border border-white/10 shadow-2xl" style={{ background: 'rgba(8,11,20,0.85)', backdropFilter: 'blur(32px)', WebkitBackdropFilter: 'blur(32px)' }}>
           {NAV_LINKS.map((link) => {
             const Icon = link.icon;
-            const isActive = location.pathname === link.path;
+            const isActive = isCurrent(link.path);
             return (
               <Link
                 key={link.path}

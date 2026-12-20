@@ -342,7 +342,7 @@ export const PROJECTS: Project[] = [
         { file: "import", caption: { en: "Importing a file", pt: "Importar um arquivo" } },
         { file: "board", caption: { en: "Board with sticky notes", pt: "Quadro com post-its" } },
         { file: "mindmap", caption: { en: "Mind map inside a page", pt: "Mapa mental dentro da página" } },
-        { file: "review", caption: { en: "Reviewing a question card", pt: "Revisão de um cartão de pergunta" } },
+        { file: "review", caption: { en: "Study session with spaced repetition", pt: "Sessão de estudo com revisão espaçada" } },
         { file: "password", caption: { en: "Password-protected page", pt: "Página protegida por senha" } }
       ],
       videoUrl: "",
