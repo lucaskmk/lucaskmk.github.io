@@ -315,8 +315,8 @@ export const PROJECTS: Project[] = [
         pt: "Suas notas, seus estudos, no seu PC. Escreva, organize em quadros e mapas mentais e revise com repetição espaçada. Suas páginas ficam em arquivos .md numa pasta sua, sem criar conta."
       },
       features: {
-        en: ["Your pages stay in your own folder", "Import from Notion, OneNote, Word, PDF and PowerPoint", "Spaced repetition next to your notes", "Password-protected notebooks", "No telemetry"],
-        pt: ["Suas páginas ficam numa pasta sua", "Traga do Notion, OneNote, Word, PDF e PowerPoint", "Revisão espaçada junto das anotações", "Cadernos protegidos por senha", "Sem telemetria"]
+        en: ["Works offline", "Import from Notion, OneNote, Word, PDF and PowerPoint", "Spaced repetition next to your notes", "Password-protected notebooks", "No telemetry"],
+        pt: ["Funciona sem internet", "Traga do Notion, OneNote, Word, PDF e PowerPoint", "Revisão espaçada junto das anotações", "Cadernos protegidos por senha", "Sem telemetria"]
       },
       note: {
         en: "Optional AI with your own key. Text you send goes to the provider you choose.",
