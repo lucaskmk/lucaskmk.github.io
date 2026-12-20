@@ -36,10 +36,10 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, index, lang, on
   const opacity = useSpring(opacityValue, springConfigScroll);
   const scale = useSpring(scaleValue, springConfigScroll);
   
-  // Alternating slide direction based on index
+  // Image side alternates based on index, and each card slides in from its image side
   const isEven = index % 2 === 0;
-  const slideDistance = isEven ? -40 : 40;
-  const xValue = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [slideDistance, 0, 0, slideDistance]);
+  const slideFrom = isEven ? '-10%' : '10%';
+  const xValue = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [slideFrom, '0%', '0%', slideFrom]);
   const x = useSpring(xValue, springConfigScroll);
 
   // 3D Tilt Animation
@@ -68,16 +68,16 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, index, lang, on
   };
 
   // Phones: a grid with the image as a thumbnail beside the title, and the description and button below.
-  // From md up: image and text side by side, alternating sides
+  // From md up: image and text side by side. The image side alternates on every screen size
   return (
     <motion.div
       ref={cardRef}
       style={reduceMotion ? { opacity } : { opacity, scale, x }}
-      className={`grid grid-cols-[7rem_1fr] gap-x-4 gap-y-3 md:flex ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center md:gap-12`}
+      className={`grid ${isEven ? 'grid-cols-[7rem_1fr] md:flex-row' : 'grid-cols-[1fr_7rem] md:flex-row-reverse'} gap-x-4 gap-y-3 md:flex items-center md:gap-12`}
     >
       {/* Image Container */}
       <div
-        className="w-full md:w-1/2 group perspective-1000 cursor-pointer"
+        className={`${isEven ? '' : 'col-start-2 row-start-1'} w-full md:w-1/2 group perspective-1000 cursor-pointer`}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={() => onOpen(cert)}
@@ -93,17 +93,17 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, index, lang, on
           <SafeImage
             src={cert.thumb ?? cert.image}
             alt={cert.title}
-            className={`w-full ${cert.badge ? 'aspect-square' : 'aspect-[16/10]'} transform transition-opacity duration-700 opacity-80 group-hover:opacity-100`}
+            className={`w-full ${cert.badge ? 'aspect-square' : 'aspect-[16/10]'} transform transition-opacity duration-700 md:opacity-80 group-hover:opacity-100`}
             containerClassName={cert.badge ? 'bg-transparent' : undefined}
             style={cert.badge ? { objectFit: 'contain' } as React.CSSProperties : undefined}
           />
-          {!cert.badge && <div className="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition-colors" />}
+          {!cert.badge && <div className="absolute inset-0 hidden md:block bg-black/20 group-hover:bg-black/0 transition-colors" />}
         </motion.div>
       </div>
 
       {/* Content Container: on phones its children join the card grid (title beside the image) */}
       <div className="contents md:block md:w-1/2 md:space-y-6">
-        <div className="flex flex-col gap-1 md:gap-2">
+        <div className={`${isEven ? '' : 'col-start-1 row-start-1'} flex flex-col gap-1 md:gap-2`}>
           <span className={LABEL}>
             {CATEGORY_LABELS[cert.category][lang]}
           </span>
