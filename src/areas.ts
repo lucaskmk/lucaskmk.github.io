@@ -1,4 +1,4 @@
-import { Sparkles, ChartColumn, Cloud, Server, Puzzle, ShieldCheck, Cpu, type LucideIcon } from 'lucide-react';
+import { Sparkles, ChartColumn, Cloud, Server, Puzzle, ShieldCheck, Cpu, AppWindow, type LucideIcon } from 'lucide-react';
 import type { AreaId, ProjectArea } from './types';
 import type { Lang } from './useLang';
 
@@ -45,8 +45,13 @@ export const AREA_INFO: Record<AreaId, AreaInfo> = {
     name: { en: 'Hardware', pt: 'Hardware' },
     description: { en: 'Firmware and digital logic', pt: 'Firmware e lógica digital' },
   },
+  apps: {
+    icon: AppWindow,
+    name: { en: 'Apps', pt: 'Apps' },
+    description: { en: 'Desktop applications', pt: 'Aplicativos para computador' },
+  },
 };
 
-export const AREA_ORDER: AreaId[] = ['ai', 'data', 'cloud', 'backend', 'systems', 'cyber', 'hardware'];
+export const AREA_ORDER: AreaId[] = ['ai', 'data', 'cloud', 'backend', 'systems', 'cyber', 'hardware', 'apps'];
 
-export const PROJECT_AREAS: ProjectArea[] = ['ai', 'data', 'cloud', 'backend', 'systems', 'cyber', 'hardware'];
+export const PROJECT_AREAS: ProjectArea[] = ['ai', 'data', 'cloud', 'backend', 'systems', 'cyber', 'hardware', 'apps'];

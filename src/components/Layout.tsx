@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Mail, Linkedin, Github, User, Code, Award } from 'lucide-react';
 import WaveBackground from './WaveBackground';
 import LangToggle from './LangToggle';
+import { PROJECTS } from '../constants';
 import { useLang } from '../useLang';
 
 const GITHUB_URL = 'https://github.com/lucaskmk';
@@ -26,7 +27,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   // Browser tab title for each page, in the chosen language
   React.useEffect(() => {
     const page = NAV_LINKS.find((link) => link.path === location.pathname);
-    document.title = !page || page.path === '/'
+    const project = PROJECTS.find((p) => p.page && location.pathname === `/projects/${p.page.slug}`);
+    document.title = project
+      ? `${project.title[lang]} | Lucas Kamikawa`
+      : !page || page.path === '/'
       ? `Lucas Kamikawa | ${lang === 'en' ? 'Portfolio' : 'Portfólio'}`
       : `${page.name[lang]} | Lucas Kamikawa`;
   }, [location.pathname, lang]);

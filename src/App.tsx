@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Certificates from './pages/Certificates';
+import ProjectPage from './pages/ProjectPage';
 import { LangProvider } from './useLang';
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:slug" element={<ProjectPage />} />
               <Route path="/certificates" element={<Certificates />} />
               {/* Unknown or old links (like the removed About page) go to the Home */}
               <Route path="*" element={<Navigate to="/" replace />} />
