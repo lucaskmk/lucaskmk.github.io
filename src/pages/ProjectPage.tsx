@@ -40,14 +40,6 @@ export default function ProjectPage() {
         <video controls preload="metadata" src={page.videoUrl} className="mt-8 w-full rounded-2xl border border-white/10" />
       )}
 
-      <section className={`mt-10 ${CARD}`}>
-        <h2 className={HEADING}>{en ? 'What it does' : 'O que faz'}</h2>
-        <ul className="space-y-2 list-disc pl-5 text-neutral-300">
-          {page.features[lang].map((item) => <li key={item}>{item}</li>)}
-        </ul>
-        {page.note && <p className="mt-4 text-sm text-neutral-400">{page.note[lang]}</p>}
-      </section>
-
       <section className="mt-10">
         <h2 className={HEADING}>{en ? 'Inside the app' : 'Por dentro do app'}</h2>
         <div className="space-y-8">
@@ -56,14 +48,22 @@ export default function ProjectPage() {
             return (
               <figure key={shot.file}>
                 {/* Opens the full image: on a phone the screenshot is too small to read */}
-                <a href={src} target="_blank" rel="noopener noreferrer" className="block rounded-xl overflow-hidden border border-white/10">
-                  <img src={src} alt={shot.caption[lang]} width={1280} height={800} loading="lazy" className="w-full h-auto" />
+                <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${en ? 'Open image' : 'Abrir imagem'}: ${shot.caption[lang]}`} className="block rounded-xl overflow-hidden border border-white/10">
+                  <img src={src} alt="" width={1280} height={800} loading="lazy" className="w-full h-auto" />
                 </a>
                 <figcaption className="mt-2 text-sm text-neutral-400">{shot.caption[lang]}</figcaption>
               </figure>
             );
           })}
         </div>
+      </section>
+
+      <section className={`mt-10 ${CARD}`}>
+        <h2 className={HEADING}>{en ? 'What it does' : 'O que faz'}</h2>
+        <ul className="space-y-2 list-disc pl-5 text-neutral-300">
+          {page.features[lang].map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        {page.note && <p className="mt-4 text-sm text-neutral-400">{page.note[lang]}</p>}
       </section>
 
       <section className={`mt-10 ${CARD}`}>
