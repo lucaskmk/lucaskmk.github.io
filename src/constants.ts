@@ -356,7 +356,7 @@ export const PROJECTS: Project[] = [
       pt: "Player de mídia para computador, para os seus próprios arquivos: pastas viram playlists, com galeria de imagens e vídeos, boards com trilha sonora e edição de áudio."
     },
     areas: ['apps'],
-    tags: ["Tauri", "React", "Rust", "Django", "SQLite"],
+    tags: ["Tauri", "React", "Rust", "SQLite"],
     date: "2026",
     page: {
       slug: "kino",
@@ -371,13 +371,13 @@ export const PROJECTS: Project[] = [
       built: {
         en: [
           "Desktop app with Tauri 2, with the interface in React 19.",
-          "Local server in Rust (axum) and Django, with a SQLite database.",
+          "Local server in Rust (axum), with a SQLite database.",
           "Two-way sync between the library and the folders on disk.",
           "Audio editing and conversion with FFmpeg, waveforms with wavesurfer.js."
         ],
         pt: [
           "App de computador em Tauri 2, com a interface em React 19.",
-          "Servidor local em Rust (axum) e Django, com banco SQLite.",
+          "Servidor local em Rust (axum), com banco SQLite.",
           "Sincronização nos dois sentidos entre a biblioteca e as pastas do disco.",
           "Edição e conversão de áudio com FFmpeg, formas de onda com wavesurfer.js."
         ]
