@@ -1,7 +1,7 @@
 import React from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, useMotionValue, animate, useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, LayoutGrid, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, LayoutGrid, type LucideIcon } from 'lucide-react';
 import { PROJECTS } from '../constants';
 import type { Lang, Project, ProjectArea } from '../types';
 import { AREA_INFO, PROJECT_AREAS } from '../areas';
@@ -235,9 +235,15 @@ const ProjectCard: React.FC<{ project: Project; showArea: boolean; lang: Lang }>
         ))}
       </div>
 
-      {links.length > 0 && (
+      {(links.length > 0 || project.page) && (
         <div className="mt-auto pt-4">
           <div className="flex flex-wrap gap-1 pt-3 border-t border-white/5 -ml-2.5">
+            {project.page && (
+              <Link to={`/projects/${project.page.slug}`} className={LINK_CLASS}>
+                <FileText size={14} />
+                {lang === 'en' ? 'Project page' : 'Página do projeto'}
+              </Link>
+            )}
             {links.map(({ href, label, icon: Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
                 <Icon size={14} />

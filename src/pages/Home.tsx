@@ -343,7 +343,8 @@ export default function Home() {
                 </Link>
               );
             })}
-            <Link to="/projects" className={TILE_ALL}>
+            {/* Eight areas fill the rows, so this one takes a whole row */}
+            <Link to="/projects" className={`col-span-2 md:col-span-4 ${TILE_ALL}`}>
               <div className="flex items-start justify-between text-neutral-400 group-hover:text-white transition-colors">
                 <LayoutGrid className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.5} />
                 <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity" />

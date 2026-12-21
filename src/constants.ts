@@ -298,6 +298,56 @@ export const PROJECTS: Project[] = [
     },
     areas: ['hardware'],
     tags: ["VHDL", "Digital Logic"]
+  },
+  {
+    title: { en: "MyShelf", pt: "MyShelf" },
+    description: {
+      en: "Desktop app for notes and studying: write, organize with boards and mind maps, and review with spaced repetition. Your pages live as .md files in your own folder, no account needed.",
+      pt: "App de computador para notas e estudos: escreva, organize em quadros e mapas mentais e revise com repetição espaçada. Suas páginas ficam em arquivos .md numa pasta sua, sem criar conta."
+    },
+    areas: ['apps'],
+    tags: ["Tauri", "React", "TypeScript", "Rust", "SQLite"],
+    date: "2026",
+    page: {
+      slug: "myshelf",
+      intro: {
+        en: "Your notes and your studies, on your PC. Write, organize with boards and mind maps, and review with spaced repetition. Your pages live as .md files in your own folder, no account needed.",
+        pt: "Suas notas, seus estudos, no seu PC. Escreva, organize em quadros e mapas mentais e revise com repetição espaçada. Suas páginas ficam em arquivos .md numa pasta sua, sem criar conta."
+      },
+      features: {
+        en: ["Works offline", "Import from Notion, OneNote, Word, PDF and PowerPoint", "Spaced repetition next to your notes", "Password-protected notebooks", "No telemetry"],
+        pt: ["Funciona sem internet", "Traga do Notion, OneNote, Word, PDF e PowerPoint", "Revisão espaçada junto das anotações", "Cadernos protegidos por senha", "Sem telemetria"]
+      },
+      note: {
+        en: "Optional AI with your own key. Text you send goes to the provider you choose.",
+        pt: "IA opcional, com a sua própria chave. O texto enviado vai para o provedor que você escolher."
+      },
+      built: {
+        en: [
+          "Desktop app with Tauri 2 and Rust, with the interface in React 19, TypeScript and BlockNote.",
+          "Pages saved as Markdown files, with a SQLite full-text index for search.",
+          "Importers for Notion, OneNote, Word, PDF and PowerPoint.",
+          "Spaced repetition with the FSRS algorithm (ts-fsrs).",
+          "Password protection with AES-256 encryption."
+        ],
+        pt: [
+          "App de computador em Tauri 2 e Rust, com a interface em React 19, TypeScript e BlockNote.",
+          "Páginas salvas em arquivos Markdown, com índice de busca em SQLite.",
+          "Importadores de Notion, OneNote, Word, PDF e PowerPoint.",
+          "Repetição espaçada com o algoritmo FSRS (ts-fsrs).",
+          "Proteção por senha com criptografia AES-256."
+        ]
+      },
+      shots: [
+        { file: "import", caption: { en: "Importing a file", pt: "Importar um arquivo" } },
+        { file: "board", caption: { en: "Board with sticky notes", pt: "Quadro com post-its" } },
+        { file: "mindmap", caption: { en: "Mind map inside a page", pt: "Mapa mental dentro da página" } },
+        { file: "review", caption: { en: "Study session with spaced repetition", pt: "Sessão de estudo com revisão espaçada" } },
+        { file: "password", caption: { en: "Password-protected page", pt: "Página protegida por senha" } }
+      ],
+      videoUrl: "",
+      storeUrl: ""
+    }
   }
 ];
 

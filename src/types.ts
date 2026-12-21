@@ -3,12 +3,27 @@ export type Lang = 'en' | 'pt';
 // Text written in both site languages
 export type Localized = Record<Lang, string>;
 
-export type ProjectArea = 'ai' | 'data' | 'cloud' | 'backend' | 'systems' | 'cyber' | 'hardware';
+export type ProjectArea = 'ai' | 'data' | 'cloud' | 'backend' | 'systems' | 'cyber' | 'hardware' | 'apps';
 
 // Areas shown on the Home and on the project wheel
 export type AreaId = ProjectArea;
 
+// Content of the project's own page, at #/projects/<slug>
+export interface ProjectPageContent {
+  slug: string;
+  intro: Localized;
+  features: Record<Lang, string[]>;
+  note?: Localized;
+  built: Record<Lang, string[]>;
+  // Files in public/images/<slug>/<lang>/<file>.webp, all 1280x800
+  shots: { file: string; caption: Localized }[];
+  // The video and the store button stay off the page while these are empty
+  videoUrl: string;
+  storeUrl: string;
+}
+
 export interface Project {
+  page?: ProjectPageContent;
   title: Localized;
   description: Localized;
   // First area is the main one; a project shows up in every area it lists
