@@ -20,6 +20,8 @@ export interface ProjectPageContent {
   // The video and the store button stay off the page while these are empty
   videoUrl: string;
   storeUrl: string;
+  // The product's own website (a plain link, not a buy button); off while empty
+  siteUrl?: string;
 }
 
 export interface Project {

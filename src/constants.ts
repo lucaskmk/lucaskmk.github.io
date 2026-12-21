@@ -346,7 +346,8 @@ export const PROJECTS: Project[] = [
         { file: "password", caption: { en: "Password-protected page", pt: "Página protegida por senha" } }
       ],
       videoUrl: "",
-      storeUrl: ""
+      storeUrl: "",
+      siteUrl: "https://lkenji-studio.pages.dev"
     }
   },
   {

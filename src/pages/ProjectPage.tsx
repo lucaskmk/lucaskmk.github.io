@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ShoppingBag } from 'lucide-react';
 import { PROJECTS } from '../constants';
 import { useLang } from '../useLang';
 
@@ -33,6 +33,13 @@ export default function ProjectPage() {
         <a href={page.storeUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-black font-bold text-sm">
           <ShoppingBag size={16} />
           {en ? 'Buy' : 'Comprar'}
+        </a>
+      )}
+
+      {page.siteUrl && (
+        <a href={page.siteUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/20 text-white font-medium text-sm hover:bg-white/10 transition-colors">
+          <ExternalLink size={16} />
+          {en ? 'Project website' : 'Site do projeto'}
         </a>
       )}
 
