@@ -348,6 +348,49 @@ export const PROJECTS: Project[] = [
       videoUrl: "",
       storeUrl: ""
     }
+  },
+  {
+    title: { en: "Kino", pt: "Kino" },
+    description: {
+      en: "Desktop media player for your own files: folders become playlists, with an image and video gallery, boards with a soundtrack and audio editing.",
+      pt: "Player de mídia para computador, para os seus próprios arquivos: pastas viram playlists, com galeria de imagens e vídeos, boards com trilha sonora e edição de áudio."
+    },
+    areas: ['apps'],
+    tags: ["Tauri", "React", "Rust", "SQLite"],
+    date: "2026",
+    page: {
+      slug: "kino",
+      intro: {
+        en: "Your music, images and videos in one place, on your PC. Kino reads your own folders: subfolders become playlists, and you can put pictures and songs together on boards.",
+        pt: "Suas músicas, imagens e vídeos num lugar só, no seu PC. O Kino lê as suas pastas: subpastas viram playlists, e dá para juntar imagens e músicas em boards."
+      },
+      features: {
+        en: ["Folders become playlists, and organizing in the app organizes the disk", "Player with queue, keyboard shortcuts and synced lyrics", "Gallery for images, GIFs and videos, read without moving anything", "Boards that play a soundtrack during the slideshow", "Audio editor and multitrack mixer"],
+        pt: ["Pastas viram playlists, e organizar no app organiza o disco", "Player com fila, atalhos de teclado e letras sincronizadas", "Galeria de imagens, GIFs e vídeos, lida sem mover nada", "Boards que tocam uma trilha na apresentação", "Editor de áudio e mixer multipista"]
+      },
+      built: {
+        en: [
+          "Desktop app with Tauri 2, with the interface in React 19.",
+          "Local server in Rust (axum), with a SQLite database.",
+          "Two-way sync between the library and the folders on disk.",
+          "Audio editing and conversion with FFmpeg, waveforms with wavesurfer.js."
+        ],
+        pt: [
+          "App de computador em Tauri 2, com a interface em React 19.",
+          "Servidor local em Rust (axum), com banco SQLite.",
+          "Sincronização nos dois sentidos entre a biblioteca e as pastas do disco.",
+          "Edição e conversão de áudio com FFmpeg, formas de onda com wavesurfer.js."
+        ]
+      },
+      shots: [
+        { file: "home", caption: { en: "Library home with the gallery", pt: "Início da biblioteca com a galeria" } },
+        { file: "playlist", caption: { en: "A folder as a playlist", pt: "Uma pasta como playlist" } },
+        { file: "gallery", caption: { en: "Image gallery", pt: "Galeria de imagens" } },
+        { file: "board", caption: { en: "Board with its soundtrack", pt: "Board com trilha sonora" } },
+      ],
+      videoUrl: "",
+      storeUrl: ""
+    }
   }
 ];
 
