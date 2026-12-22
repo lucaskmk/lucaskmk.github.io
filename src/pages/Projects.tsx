@@ -51,51 +51,112 @@ export default function Projects() {
   const currentStep = React.useRef(initialIndex);
   const isDragging = React.useRef(false);
   const swipeEnd = React.useRef<number | undefined>(undefined);
+  const isSpinning = React.useRef(false);
+  // The list follows the area the wheel stops at, not each one it passes by: redrawing
+  // the cards during the movement made it stutter on phones
+  const [shownIndex, setShownIndex] = React.useState(initialIndex);
+  const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 90 : 150;
 
-  // Keep the area in the URL, so Back from a project page returns to it. The wait skips
-  // the areas a spin only passes by (browsers limit how often the URL can change)
+  // Keep the area in the URL, so Back from a project page returns to it
   React.useEffect(() => {
-    const { id } = AREAS[activeIndex];
-    const timer = window.setTimeout(() => setSearchParams(id === 'all' ? {} : { area: id }, { replace: true }), 200);
-    return () => window.clearTimeout(timer);
-  }, [activeIndex]);
+    const { id } = AREAS[shownIndex];
+    setSearchParams(id === 'all' ? {} : { area: id }, { replace: true });
+  }, [shownIndex]);
 
   // The active area is always the one at the front, whatever is moving the wheel
   React.useEffect(() => rotation.on('change', (v) => setActiveIndex(wrap(Math.round(-v / UNIT_ANGLE)))), [rotation]);
 
-  const rotateTo = (step: number, spin = false) => {
+  // `velocity` (degrees/s) makes the wheel glide to the step, slowing down like a flicked list
+  const rotateTo = (step: number, velocity = 0) => {
     // A click right after a swipe wins over the swipe's own snap
     window.clearTimeout(swipeEnd.current);
     isDragging.current = false;
-    const distance = Math.abs(step - currentStep.current);
     currentStep.current = step;
-    if (reduceMotion) rotation.set(-step * UNIT_ANGLE);
-    else if (spin) animate(rotation, -step * UNIT_ANGLE, { duration: 0.8 + distance * 0.08, ease: [0.15, 0.7, 0.25, 1] });
-    else animate(rotation, -step * UNIT_ANGLE, { type: 'spring', stiffness: 300, damping: 30 });
+    const target = -step * UNIT_ANGLE;
+    const show = () => {
+      isSpinning.current = false;
+      React.startTransition(() => setShownIndex(wrap(step)));
+    };
+    if (velocity && !reduceMotion) {
+      isSpinning.current = true;
+      animate(rotation, target, { type: 'inertia', velocity, timeConstant: 220, restDelta: 0.1, modifyTarget: () => target, onComplete: show });
+      return;
+    }
+    if (reduceMotion) rotation.set(target);
+    else animate(rotation, target, { type: 'spring', stiffness: 300, damping: 30 });
+    show();
   };
 
   // Shortest way around the wheel from one step to a given index
   const stepsTo = (index: number, from = activeIndex) => wrap(index - from + Math.floor(AREAS.length / 2)) - Math.floor(AREAS.length / 2);
 
-  const rotateToIndex = (index: number) => rotateTo(currentStep.current + stepsTo(index, currentStep.current));
+  // Stable, so the icons that didn't change skip the re-render. It only reads refs and `reduceMotion`
+  const rotateToIndex = React.useCallback((index: number) => {
+    if (!isDragging.current) rotateTo(currentStep.current + stepsTo(index, currentStep.current));
+  }, [reduceMotion]);
 
   const dragBy = (degrees: number) => {
     isDragging.current = true;
+    isSpinning.current = false;
     rotation.stop();
     rotation.set(rotation.get() + degrees);
     currentStep.current = Math.round(-rotation.get() / UNIT_ANGLE);
   };
 
-  const onPan = (_: unknown, info: { delta: { x: number } }) => dragBy(info.delta.x * 0.4);
-
-  // A normal swipe stops at the nearest area; a strong flick (px/s) keeps spinning, up to two turns
-  const onPanEnd = (_?: unknown, info?: { velocity: { x: number } }) => {
-    const speed = info?.velocity.x ?? 0;
-    const extra = Math.min(AREAS.length * 2, Math.max(0, Math.floor((Math.abs(speed) - 1500) / 200)));
-    rotateTo(currentStep.current - Math.sign(speed) * extra, extra > 0);
-    // Small delay before clearing isDragging to prevent accidental clicks
+  // Small delay before clearing isDragging to prevent accidental clicks
+  const ignoreClick = () => {
     isDragging.current = true;
     setTimeout(() => { isDragging.current = false; }, 50);
+  };
+
+  // Touch and mouse. The speed comes from the time stamped on each event, so it is right
+  // even when a slow phone delivers them late
+  const gesture = React.useRef<{ id: number; step: number; held: boolean; dragging: boolean; points: { x: number; t: number }[] } | null>(null);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (gesture.current || e.button !== 0) return;
+    // Touching the wheel while it glides holds it there
+    const held = isSpinning.current;
+    if (held) {
+      isSpinning.current = false;
+      rotation.stop();
+      currentStep.current = Math.round(-rotation.get() / UNIT_ANGLE);
+    }
+    gesture.current = { id: e.pointerId, step: currentStep.current, held, dragging: false, points: [{ x: e.clientX, t: e.timeStamp }] };
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const g = gesture.current;
+    if (g?.id !== e.pointerId) return;
+    const last = g.points[g.points.length - 1];
+    if (g.dragging) {
+      // The front of the wheel moves the same distance as the finger
+      dragBy((e.clientX - last.x) * 180 / (Math.PI * radius));
+    } else {
+      if (Math.abs(e.clientX - last.x) < 8) return; // a tap can shake a little
+      g.dragging = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    g.points.push({ x: e.clientX, t: e.timeStamp });
+  };
+
+  // A short swipe moves one area; a fast one (px/s) keeps going, up to two turns
+  const onPointerEnd = (e: React.PointerEvent) => {
+    const g = gesture.current;
+    if (g?.id !== e.pointerId) return;
+    gesture.current = null;
+    if (!g.dragging && !g.held) return; // a plain tap: the icon's click handles it
+    let speed = 0;
+    // The browser cancels the touch when it turns out to be a vertical scroll
+    if (g.dragging && e.type === 'pointerup') {
+      const from = g.points.find((p) => e.timeStamp - p.t <= 100);
+      if (from) speed = (from.x - e.clientX) / Math.max(e.timeStamp - from.t, 16) * 1000;
+    }
+    const glide = Math.round(Math.max(0, Math.abs(speed) - 700) * 0.25 / (radius * Math.PI / 180 * UNIT_ANGLE));
+    let step = currentStep.current + Math.sign(speed) * Math.min(AREAS.length * 2, glide);
+    if (Math.abs(speed) > 150 && step === g.step) step += Math.sign(speed);
+    rotateTo(step, glide && -speed * 180 / (Math.PI * radius));
+    ignoreClick();
   };
 
   // Two-finger sideways swipe on a touchpad; vertical scrolling still moves the page
@@ -111,7 +172,10 @@ export default function Projects() {
       dragBy(-e.deltaX * (strong ? 0.5 : 0.25));
       // The browser doesn't say when the swipe ends, so a short pause counts as the end
       window.clearTimeout(swipeEnd.current);
-      swipeEnd.current = window.setTimeout(onPanEnd, 120);
+      swipeEnd.current = window.setTimeout(() => {
+        rotateTo(currentStep.current);
+        ignoreClick();
+      }, 120);
     };
     // React's onWheel is passive and can't preventDefault
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -123,7 +187,7 @@ export default function Projects() {
 
   const activeArea = AREAS[activeIndex];
   const activeProjects = projectsIn(activeArea.id);
-  const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 90 : 150;
+  const shownArea = AREAS[shownIndex];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
@@ -137,9 +201,16 @@ export default function Projects() {
 
       {/* 3D wheel of areas */}
       <section className="mb-10 md:mb-14">
-        <div ref={wheelRef} className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none">
-          <motion.div onPan={onPan} onPanEnd={onPanEnd} className="absolute inset-0 z-0" />
-
+        {/* The gestures are on the whole wheel, so a swipe can start on an icon too */}
+        <div
+          ref={wheelRef}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onPointerLeave={onPointerEnd}
+          className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
+        >
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="w-[120px] h-[120px] md:w-[220px] md:h-[220px] rounded-full border border-dashed border-white/10" />
           </div>
@@ -148,38 +219,18 @@ export default function Projects() {
             style={{ rotateY: rotation, transformStyle: 'preserve-3d' }}
             className="relative w-14 h-14 md:w-20 md:h-20 z-10"
           >
-            {AREAS.map((area, index) => {
-              const Icon = area.icon;
-              const isActive = index === activeIndex;
-              return (
-                <div
-                  key={area.id}
-                  className="absolute inset-0 flex items-center justify-center"
-                  style={{
-                    transform: `rotateY(${index * UNIT_ANGLE}deg) translateZ(${radius}px)`,
-                    backfaceVisibility: 'hidden',
-                  }}
-                >
-                  <motion.button
-                    type="button"
-                    aria-label={area.name[lang]}
-                    aria-pressed={isActive}
-                    // Areas on the back of the wheel are invisible, so Tab skips them
-                    tabIndex={Math.abs(stepsTo(index)) * UNIT_ANGLE > 90 ? -1 : 0}
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => { if (!isDragging.current) rotateToIndex(index); }}
-                    className={`w-14 h-14 md:w-20 md:h-20 rounded-2xl border flex items-center justify-center transition-all duration-500 pointer-events-auto ${
-                      isActive
-                        ? 'bg-white/10 border-white/50 text-white shadow-xl shadow-white/5 scale-110'
-                        : 'card-block border-white/5 text-neutral-500 opacity-40 hover:opacity-100'
-                    }`}
-                  >
-                    <Icon className="w-6 h-6 md:w-8 md:h-8" strokeWidth={1.5} />
-                  </motion.button>
-                </div>
-              );
-            })}
+            {AREAS.map((area, index) => (
+              <AreaIcon
+                key={area.id}
+                index={index}
+                isActive={index === activeIndex}
+                // Areas on the back of the wheel are invisible, so Tab skips them
+                isBehind={Math.abs(stepsTo(index)) * UNIT_ANGLE > 90}
+                radius={radius}
+                lang={lang}
+                onSelect={rotateToIndex}
+              />
+            ))}
           </motion.div>
         </div>
 
@@ -193,9 +244,10 @@ export default function Projects() {
           >
             <ChevronLeft size={18} />
           </button>
-          <div className="w-44 md:w-56 text-center">
+          {/* Room for the longest name and a two-line count, so the cards below stay still while it turns */}
+          <div className="w-52 md:w-56 text-center">
             <p className="font-display text-lg md:text-xl text-white leading-tight">{activeArea.name[lang]}</p>
-            <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">
+            <p className="mt-1 min-h-[2lh] md:min-h-0 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">
               {activeProjects.length}{' '}
               {lang === 'en'
                 ? (activeProjects.length === 1 ? 'project' : 'projects')
@@ -223,21 +275,55 @@ export default function Projects() {
 
       {/* Project grid */}
       <motion.div
-        key={activeArea.id}
+        key={shownArea.id}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.25 }}
         className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5"
       >
-        {activeProjects.map((project) => (
-          <ProjectCard key={project.title.en} project={project} showArea={activeArea.id === 'all'} lang={lang} />
+        {projectsIn(shownArea.id).map((project) => (
+          <ProjectCard key={project.title.en} project={project} showArea={shownArea.id === 'all'} lang={lang} />
         ))}
       </motion.div>
     </div>
   );
 }
 
-const ProjectCard: React.FC<{ project: Project; showArea: boolean; lang: Lang }> = ({ project, showArea, lang }) => {
+interface AreaIconProps { index: number; isActive: boolean; isBehind: boolean; radius: number; lang: Lang; onSelect: (index: number) => void }
+
+// memo: each step of the wheel only changes the icons that enter and leave the front
+const AreaIcon = React.memo(({ index, isActive, isBehind, radius, lang, onSelect }: AreaIconProps) => {
+  const { name, icon: Icon } = AREAS[index];
+  return (
+    <div
+      className="absolute inset-0 flex items-center justify-center"
+      style={{
+        transform: `rotateY(${index * UNIT_ANGLE}deg) translateZ(${radius}px)`,
+        backfaceVisibility: 'hidden',
+      }}
+    >
+      <motion.button
+        type="button"
+        aria-label={name[lang]}
+        aria-pressed={isActive}
+        tabIndex={isBehind ? -1 : 0}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => onSelect(index)}
+        className={`w-14 h-14 md:w-20 md:h-20 rounded-2xl border flex items-center justify-center transition-[opacity,scale] duration-200 pointer-events-auto ${
+          isActive
+            ? 'bg-white/10 border-white/50 text-white shadow-xl shadow-white/5 scale-110'
+            : 'card-block border-white/5 text-neutral-500 opacity-40 hover:opacity-100'
+        }`}
+      >
+        <Icon className="w-6 h-6 md:w-8 md:h-8" strokeWidth={1.5} />
+      </motion.button>
+    </div>
+  );
+});
+
+// memo: turning the wheel re-renders the page, but not the cards
+const ProjectCard = React.memo(({ project, showArea, lang }: { project: Project; showArea: boolean; lang: Lang }) => {
   const links = projectLinks(project, lang);
 
   return (
@@ -286,4 +372,4 @@ const ProjectCard: React.FC<{ project: Project; showArea: boolean; lang: Lang }>
       )}
     </article>
   );
-};
+});
