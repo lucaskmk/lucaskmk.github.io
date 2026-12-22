@@ -11,7 +11,10 @@ export const PROJECTS: Project[] = [
     tags: ["AWS", "Cloudflare WAF", "Wazuh", "Zabbix", "OWASP ZAP"],
     date: "2026",
     repoUrl: "https://github.com/lucaskmk/aws-ecommerce-security-hardening",
-    reportUrl: "https://github.com/lucaskmk/aws-ecommerce-security-hardening/blob/main/final-delivery/Final_Presentation_G3_EN.pdf",
+    reportUrl: {
+      en: "images/projects/apresentacao-seguranca-ecommerce-aws-en.pdf",
+      pt: "images/projects/apresentacao-seguranca-ecommerce-aws-pt.pdf"
+    },
     highlights: {
       en: [
         "Extreme risks cut from 8 to 1 across a 25-risk matrix mapped to CIS v8 controls.",
@@ -67,7 +70,20 @@ export const PROJECTS: Project[] = [
     areas: ['cyber'],
     tags: ["Python", "Linux", "Log Analysis", "Security"],
     date: "2026",
-    repoUrl: "https://github.com/lucaskmk/ai-grupo6-endpoint-investigator"
+    repoUrl: "https://github.com/lucaskmk/ai-grupo6-endpoint-investigator",
+    reportUrl: "images/projects/relatorio-endpoint-investigator.pdf"
+  },
+  {
+    title: { en: "AI-Assisted Offensive Security Testing", pt: "Testes de Segurança Ofensivos com IA" },
+    description: {
+      en: "Supervised agent that connects a local LLM (qwen3:4b) to Kali tools to test an isolated OWASP Juice Shop, with human approval at every step. It confirmed hidden routes, broken access control (IDOR) and SQL injection, and measured where the AI helps and where it fails. Pair project for the Hacker Technologies course at Insper.",
+      pt: "Agente supervisionado que liga um LLM local (qwen3:4b) a ferramentas do Kali para testar um OWASP Juice Shop isolado, com decisão humana a cada passo. Confirmou rotas ocultas, falha de autorização (IDOR) e injeção de SQL, e mediu onde a IA ajuda e onde falha. Projeto em dupla da disciplina Tecnologias Hackers do Insper."
+    },
+    areas: ['cyber', 'ai'],
+    tags: ["Python", "Ollama", "AI Agents", "Kali Linux", "OWASP Juice Shop"],
+    date: "2026",
+    repoUrl: "https://github.com/lucaskmk/IA-Testes-de-seguranca-ofensivos",
+    reportUrl: "images/projects/relatorio-testes-ofensivos-ia.pdf"
   },
   {
     title: { en: "Ollama AI Agent Demo", pt: "Agente de IA com Ollama" },
