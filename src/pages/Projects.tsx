@@ -18,6 +18,8 @@ const AREAS: { id: WheelId; name: Record<Lang, string>; icon: LucideIcon }[] = [
 ];
 
 const UNIT_ANGLE = 360 / AREAS.length;
+// A gesture shorter than this is a swipe; a longer one is a drag, free to cross several areas
+const SWIPE_MS = 600;
 
 // Any step, even negative or after several turns, as an index of AREAS
 const wrap = (step: number) => (step % AREAS.length + AREAS.length) % AREAS.length;
@@ -83,7 +85,8 @@ export default function Projects() {
       return;
     }
     if (reduceMotion) rotation.set(target);
-    else animate(rotation, target, { type: 'spring', stiffness: 300, damping: 30 });
+    // Not a spring: it would pass the area and come back
+    else animate(rotation, target, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
     show();
   };
 
@@ -113,15 +116,17 @@ export default function Projects() {
   // even when a slow phone delivers them late
   const gesture = React.useRef<{ id: number; step: number; held: boolean; dragging: boolean; points: { x: number; t: number }[] } | null>(null);
 
+  const hold = () => {
+    isSpinning.current = false;
+    rotation.stop();
+    currentStep.current = Math.round(-rotation.get() / UNIT_ANGLE);
+  };
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (gesture.current || e.button !== 0) return;
-    // Touching the wheel while it glides holds it there
-    const held = isSpinning.current;
-    if (held) {
-      isSpinning.current = false;
-      rotation.stop();
-      currentStep.current = Math.round(-rotation.get() / UNIT_ANGLE);
-    }
+    // Touching the wheel while it glides holds it there; the arrows and "View all" keep their own action
+    const held = isSpinning.current && !(e.target as Element).closest('button:not([aria-pressed])');
+    if (held) hold();
     gesture.current = { id: e.pointerId, step: currentStep.current, held, dragging: false, points: [{ x: e.clientX, t: e.timeStamp }] };
   };
 
@@ -132,10 +137,19 @@ export default function Projects() {
     if (g.dragging) {
       // The front of the wheel moves with the mouse; a bit less than a finger, whose swipes are longer
       const ratio = e.pointerType === 'touch' ? 0.7 : 1;
-      dragBy((e.clientX - last.x) * ratio * 180 / (Math.PI * radius));
+      const degrees = (e.clientX - last.x) * ratio * 180 / (Math.PI * radius);
+      // A swipe ends one area ahead, so it slows down on the way there instead of passing it and coming back
+      const left = UNIT_ANGLE - (rotation.get() + g.step * UNIT_ANGLE) * Math.sign(degrees);
+      const eased = Math.max(0, left) * (1 - Math.exp(-Math.abs(degrees) / UNIT_ANGLE));
+      const isSwipe = e.timeStamp - g.points[0].t < SWIPE_MS;
+      dragBy(isSwipe ? Math.sign(degrees) * Math.min(Math.abs(degrees), eased) : degrees);
     } else {
       if (Math.abs(e.clientX - last.x) < 8) return; // a tap can shake a little
       g.dragging = true;
+      if (isSpinning.current) {
+        hold();
+        g.step = currentStep.current;
+      }
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     g.points.push({ x: e.clientX, t: e.timeStamp });
@@ -157,17 +171,18 @@ export default function Projects() {
       if (from) speed = (from.x - e.clientX) / Math.max(e.timeStamp - from.t, 16) * 1000;
     }
     const direction = Math.sign(speed);
-    const dragged = (currentStep.current - g.step) * direction;
+    // Let go while moving: on to the next area, unless it has barely left the last one
+    const dragged = Math.max(1, Math.ceil((-rotation.get() / UNIT_ANGLE - g.step) * direction - 0.25));
     const isStrong = Math.abs(speed) > 1500;
-    let steps = dragged;
-    if (isStrong) steps = Math.max(dragged, Math.min(AREAS.length * 2, 2 + Math.floor((Math.abs(speed) - 1500) / 250)));
-    else if (Math.abs(speed) > 150 && (e.timeStamp - g.points[0].t < 400 || dragged === 0)) steps = 1;
-    rotateTo(direction ? g.step + steps * direction : currentStep.current, isStrong ? -speed * 180 / (Math.PI * radius) : 0);
+    let step = currentStep.current;
+    if (isStrong) step = g.step + direction * Math.max(dragged, Math.min(AREAS.length * 2, 2 + Math.floor((Math.abs(speed) - 1500) / 250)));
+    else if (Math.abs(speed) > 150) step = g.step + direction * (e.timeStamp - g.points[0].t < SWIPE_MS ? 1 : dragged);
+    rotateTo(step, isStrong ? -speed * 180 / (Math.PI * radius) : 0);
     ignoreClick();
   };
 
   // Two-finger sideways swipe on a touchpad; vertical scrolling still moves the page
-  const wheelRef = React.useRef<HTMLDivElement>(null);
+  const wheelRef = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
     const el = wheelRef.current;
     if (!el) return;
@@ -207,17 +222,17 @@ export default function Projects() {
       />
 
       {/* 3D wheel of areas */}
-      <section className="mb-10 md:mb-14">
-        {/* The gestures are on the whole wheel, so a swipe can start on an icon too */}
-        <div
-          ref={wheelRef}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onPointerLeave={onPointerEnd}
-          className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
-        >
+      {/* The gestures cover the wheel and the controls below it, and can start on an icon or a button */}
+      <section
+        ref={wheelRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onPointerLeave={onPointerEnd}
+        className="mb-10 md:mb-14 touch-pan-y select-none"
+      >
+        <div className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing">
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="w-[120px] h-[120px] md:w-[220px] md:h-[220px] rounded-full border border-dashed border-white/10" />
           </div>
@@ -242,7 +257,7 @@ export default function Projects() {
         </div>
 
         {/* Active area + controls */}
-        <div className="flex items-center justify-center gap-4 md:gap-6 mt-2">
+        <div className="flex items-center justify-center gap-4 md:gap-6 pt-2 cursor-grab active:cursor-grabbing">
           <button
             type="button"
             onClick={() => rotateTo(currentStep.current - 1)}
