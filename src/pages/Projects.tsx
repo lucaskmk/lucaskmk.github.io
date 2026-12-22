@@ -8,6 +8,7 @@ import { AREA_INFO, PROJECT_AREAS } from '../areas';
 import { projectLinks } from '../projectLinks';
 import { useLang } from '../useLang';
 import PageHeader from '../components/PageHeader';
+import { projectLinkClass } from '../ui';
 
 type WheelId = 'all' | ProjectArea;
 
@@ -40,21 +41,29 @@ export default function Projects() {
   const [lang] = useLang();
   const reduceMotion = useReducedMotion();
   // The Home area cards link here with ?area=<id> to open the wheel on that area
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [initialIndex] = React.useState(() => Math.max(0, AREAS.findIndex((a) => a.id === searchParams.get('area'))));
   const [activeIndex, setActiveIndex] = React.useState(initialIndex);
   const rotation = useMotionValue(-initialIndex * UNIT_ANGLE);
   const currentStep = React.useRef(initialIndex);
   const isDragging = React.useRef(false);
+  const swipeEnd = React.useRef<number | undefined>(undefined);
 
   // Track activeIndex in a ref so the motion listener doesn't need it as a dependency
   const activeIndexRef = React.useRef(activeIndex);
   React.useEffect(() => { activeIndexRef.current = activeIndex; }, [activeIndex]);
 
+  // Keep the area in the URL, so Back from a project page returns to it
+  React.useEffect(() => {
+    const { id } = AREAS[activeIndex];
+    setSearchParams(id === 'all' ? {} : { area: id }, { replace: true });
+  }, [activeIndex]);
+
   // Sync activeIndex with rotation for real-time feedback while dragging
   React.useEffect(() => {
     return rotation.on('change', (v) => {
       if (isDragging.current) {
+        currentStep.current = Math.round(-v / UNIT_ANGLE);
         const normalizedRotation = (-v % 360 + 360) % 360;
         const index = Math.round(normalizedRotation / UNIT_ANGLE) % AREAS.length;
         if (index !== activeIndexRef.current) {
@@ -66,6 +75,9 @@ export default function Projects() {
   }, [rotation]);
 
   const rotateTo = (step: number) => {
+    // A click right after a swipe wins over the swipe's own snap
+    window.clearTimeout(swipeEnd.current);
+    isDragging.current = false;
     currentStep.current = step;
     setActiveIndex((step % AREAS.length + AREAS.length) % AREAS.length);
     if (reduceMotion) rotation.set(-step * UNIT_ANGLE);
@@ -85,10 +97,34 @@ export default function Projects() {
   };
 
   const onPanEnd = () => {
-    // Small delay before clearing isDragging to prevent accidental clicks
-    setTimeout(() => { isDragging.current = false; }, 50);
     rotateTo(Math.round(-rotation.get() / UNIT_ANGLE));
+    // Small delay before clearing isDragging to prevent accidental clicks
+    isDragging.current = true;
+    setTimeout(() => { isDragging.current = false; }, 50);
   };
+
+  // Two-finger sideways swipe on a touchpad; vertical scrolling still moves the page
+  const wheelRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const el = wheelRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); // otherwise the browser may go back or forward a page
+      isDragging.current = true;
+      rotation.stop();
+      rotation.set(rotation.get() - e.deltaX * 0.25);
+      // The browser doesn't say when the swipe ends, so a short pause counts as the end
+      window.clearTimeout(swipeEnd.current);
+      swipeEnd.current = window.setTimeout(onPanEnd, 120);
+    };
+    // React's onWheel is passive and can't preventDefault
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      window.clearTimeout(swipeEnd.current);
+      el.removeEventListener('wheel', onWheel);
+    };
+  }, [rotation, reduceMotion]);
 
   const activeArea = AREAS[activeIndex];
   const activeProjects = projectsIn(activeArea.id);
@@ -106,7 +142,7 @@ export default function Projects() {
 
       {/* 3D wheel of areas */}
       <section className="mb-10 md:mb-14">
-        <div className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none">
+        <div ref={wheelRef} className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none">
           <motion.div onPan={onPan} onPanEnd={onPanEnd} className="absolute inset-0 z-0" />
 
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -206,13 +242,11 @@ export default function Projects() {
   );
 }
 
-const LINK_CLASS = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/10 transition-colors';
-
 const ProjectCard: React.FC<{ project: Project; showArea: boolean; lang: Lang }> = ({ project, showArea, lang }) => {
   const links = projectLinks(project, lang);
 
   return (
-    <article className="flex flex-col h-full p-5 md:p-6 rounded-2xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10 transition-colors">
+    <article className="relative isolate flex flex-col h-full p-5 md:p-6 rounded-2xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10 transition-colors">
       <div className="flex items-start justify-between gap-4">
         <div>
           {showArea && (
@@ -241,13 +275,13 @@ const ProjectCard: React.FC<{ project: Project; showArea: boolean; lang: Lang }>
         <div className="mt-auto pt-4">
           <div className="flex flex-wrap gap-1 pt-3 border-t border-white/5 -ml-2.5">
             {project.page && (
-              <Link to={`/projects/${project.page.slug}`} className={LINK_CLASS}>
+              <Link to={`/projects/${project.page.slug}`} className={projectLinkClass(true)}>
                 <FileText size={14} />
                 {lang === 'en' ? 'Project page' : 'Página do projeto'}
               </Link>
             )}
-            {links.map(({ href, label, icon: Icon }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+            {links.map(({ href, label, icon: Icon, main }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={projectLinkClass(main)}>
                 <Icon size={14} />
                 {label}
               </a>
