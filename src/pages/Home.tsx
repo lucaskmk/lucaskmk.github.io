@@ -149,6 +149,15 @@ const FeaturedProjects: React.FC<{ lang: Lang }> = ({ lang }) => {
               {project.highlights?.[lang].map((highlight) => <li key={highlight}>{highlight}</li>)}
             </ul>
             <div className="mt-auto pt-3 flex flex-wrap gap-1 -ml-2.5">
+              {project.page && (
+                <Link
+                  to={`/projects/${project.page.slug}`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  <FileText size={14} />
+                  {lang === 'en' ? 'Project page' : 'Página do projeto'}
+                </Link>
+              )}
               {projectLinks(project, lang).map(({ href, label, icon: Icon }) => (
                 <a
                   key={label}

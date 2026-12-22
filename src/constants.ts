@@ -62,6 +62,61 @@ export const PROJECTS: Project[] = [
     }
   },
   {
+    title: { en: "MyShelf", pt: "MyShelf" },
+    description: {
+      en: "Windows app for notes and studying: write, organize with boards and mind maps, and review with spaced repetition. Your pages live as .md files in your own folder, no account needed.",
+      pt: "App para Windows de notas e estudos: escreva, organize em quadros e mapas mentais e revise com repetição espaçada. Suas páginas ficam em arquivos .md numa pasta sua, sem criar conta."
+    },
+    areas: ['apps'],
+    tags: ["Tauri", "React", "TypeScript", "Rust", "SQLite"],
+    date: "2026",
+    highlights: {
+      en: ["Windows app for notes and studying that works offline.", "Mind maps, boards and spaced repetition, with pages in .md files."],
+      pt: ["App para Windows de notas e estudos, que funciona sem internet.", "Mapas mentais, quadros e repetição espaçada, com páginas em arquivos .md."]
+    },
+    page: {
+      slug: "myshelf",
+      intro: {
+        en: "Your notes and your studies, on your Windows PC. Write, organize with boards and mind maps, and review with spaced repetition. Your pages live as .md files in your own folder, no account needed.",
+        pt: "Suas notas, seus estudos, no seu PC com Windows. Escreva, organize em quadros e mapas mentais e revise com repetição espaçada. Suas páginas ficam em arquivos .md numa pasta sua, sem criar conta."
+      },
+      features: {
+        en: ["Works offline", "Import from Notion, OneNote, Word, PDF and PowerPoint", "Spaced repetition next to your notes", "Password-protected notebooks", "No telemetry"],
+        pt: ["Funciona sem internet", "Traga do Notion, OneNote, Word, PDF e PowerPoint", "Revisão espaçada junto das anotações", "Cadernos protegidos por senha", "Sem telemetria"]
+      },
+      note: {
+        en: "Optional AI with your own key. Text you send goes to the provider you choose.",
+        pt: "IA opcional, com a sua própria chave. O texto enviado vai para o provedor que você escolher."
+      },
+      built: {
+        en: [
+          "Desktop app with Tauri 2 and Rust, with the interface in React 19, TypeScript and BlockNote.",
+          "Pages saved as Markdown files, with a SQLite full-text index for search.",
+          "Importers for Notion, OneNote, Word, PDF and PowerPoint.",
+          "Spaced repetition with the FSRS algorithm (ts-fsrs).",
+          "Password protection with AES-256 encryption."
+        ],
+        pt: [
+          "App de computador em Tauri 2 e Rust, com a interface em React 19, TypeScript e BlockNote.",
+          "Páginas salvas em arquivos Markdown, com índice de busca em SQLite.",
+          "Importadores de Notion, OneNote, Word, PDF e PowerPoint.",
+          "Repetição espaçada com o algoritmo FSRS (ts-fsrs).",
+          "Proteção por senha com criptografia AES-256."
+        ]
+      },
+      shots: [
+        { file: "mindmap", caption: { en: "Mind map inside a page", pt: "Mapa mental dentro da página" } },
+        { file: "board", caption: { en: "Board with sticky notes", pt: "Quadro com post-its" } },
+        { file: "review", caption: { en: "Study session with spaced repetition", pt: "Sessão de estudo com revisão espaçada" } },
+        { file: "import", caption: { en: "Importing a file", pt: "Importar um arquivo" } },
+        { file: "password", caption: { en: "Password-protected page", pt: "Página protegida por senha" } }
+      ],
+      videoUrl: "",
+      storeUrl: "",
+      siteUrl: "https://lkenji-studio.pages.dev"
+    }
+  },
+  {
     title: { en: "Endpoint Investigator", pt: "Endpoint Investigator" },
     description: {
       en: "Security investigation tool for GNU/Linux endpoints. It collects processes, permissions, services and logs, correlates these sources and produces findings that separate what was observed from what is interpretation and what remains a hypothesis, with Markdown and JSON reports. Pair project for the Hacker Technologies course at Insper.",
@@ -163,7 +218,11 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "Graph Theory", "Network Analysis"],
     date: "2025",
     liveUrl: "https://lucaskmk.github.io/Sistema-de-Triagem-para-Diagn-stico-de-Redes-Organizacionais/",
-    repoUrl: "https://github.com/lucaskmk/Sistema-de-Triagem-para-Diagn-stico-de-Redes-Organizacionais"
+    repoUrl: "https://github.com/lucaskmk/Sistema-de-Triagem-para-Diagn-stico-de-Redes-Organizacionais",
+    highlights: {
+      en: ["Diagnoses organizational networks using graph analysis.", "Identifies bottlenecks, key nodes and communication failure points."],
+      pt: ["Diagnóstico de redes organizacionais com análise de grafos.", "Identifica gargalos, nós centrais e pontos de falha na comunicação."]
+    }
   },
   {
     title: { en: "Churn Prediction Interface", pt: "Interface de Predição de Churn" },
@@ -339,61 +398,10 @@ export const PROJECTS: Project[] = [
     tags: ["VHDL", "Digital Logic"]
   },
   {
-    title: { en: "MyShelf", pt: "MyShelf" },
-    description: {
-      en: "Desktop app for notes and studying: write, organize with boards and mind maps, and review with spaced repetition. Your pages live as .md files in your own folder, no account needed.",
-      pt: "App de computador para notas e estudos: escreva, organize em quadros e mapas mentais e revise com repetição espaçada. Suas páginas ficam em arquivos .md numa pasta sua, sem criar conta."
-    },
-    areas: ['apps'],
-    tags: ["Tauri", "React", "TypeScript", "Rust", "SQLite"],
-    date: "2026",
-    page: {
-      slug: "myshelf",
-      intro: {
-        en: "Your notes and your studies, on your PC. Write, organize with boards and mind maps, and review with spaced repetition. Your pages live as .md files in your own folder, no account needed.",
-        pt: "Suas notas, seus estudos, no seu PC. Escreva, organize em quadros e mapas mentais e revise com repetição espaçada. Suas páginas ficam em arquivos .md numa pasta sua, sem criar conta."
-      },
-      features: {
-        en: ["Works offline", "Import from Notion, OneNote, Word, PDF and PowerPoint", "Spaced repetition next to your notes", "Password-protected notebooks", "No telemetry"],
-        pt: ["Funciona sem internet", "Traga do Notion, OneNote, Word, PDF e PowerPoint", "Revisão espaçada junto das anotações", "Cadernos protegidos por senha", "Sem telemetria"]
-      },
-      note: {
-        en: "Optional AI with your own key. Text you send goes to the provider you choose.",
-        pt: "IA opcional, com a sua própria chave. O texto enviado vai para o provedor que você escolher."
-      },
-      built: {
-        en: [
-          "Desktop app with Tauri 2 and Rust, with the interface in React 19, TypeScript and BlockNote.",
-          "Pages saved as Markdown files, with a SQLite full-text index for search.",
-          "Importers for Notion, OneNote, Word, PDF and PowerPoint.",
-          "Spaced repetition with the FSRS algorithm (ts-fsrs).",
-          "Password protection with AES-256 encryption."
-        ],
-        pt: [
-          "App de computador em Tauri 2 e Rust, com a interface em React 19, TypeScript e BlockNote.",
-          "Páginas salvas em arquivos Markdown, com índice de busca em SQLite.",
-          "Importadores de Notion, OneNote, Word, PDF e PowerPoint.",
-          "Repetição espaçada com o algoritmo FSRS (ts-fsrs).",
-          "Proteção por senha com criptografia AES-256."
-        ]
-      },
-      shots: [
-        { file: "import", caption: { en: "Importing a file", pt: "Importar um arquivo" } },
-        { file: "board", caption: { en: "Board with sticky notes", pt: "Quadro com post-its" } },
-        { file: "mindmap", caption: { en: "Mind map inside a page", pt: "Mapa mental dentro da página" } },
-        { file: "review", caption: { en: "Study session with spaced repetition", pt: "Sessão de estudo com revisão espaçada" } },
-        { file: "password", caption: { en: "Password-protected page", pt: "Página protegida por senha" } }
-      ],
-      videoUrl: "",
-      storeUrl: "",
-      siteUrl: "https://lkenji-studio.pages.dev"
-    }
-  },
-  {
     title: { en: "Kino", pt: "Kino" },
     description: {
-      en: "Desktop media player for your own files: folders become playlists, with an image and video gallery, boards with a soundtrack and audio editing.",
-      pt: "Player de mídia para computador, para os seus próprios arquivos: pastas viram playlists, com galeria de imagens e vídeos, boards com trilha sonora e edição de áudio."
+      en: "Windows media player for your own files: folders become playlists, with an image and video gallery, boards with a soundtrack and audio editing.",
+      pt: "Player de mídia para Windows, para os seus próprios arquivos: pastas viram playlists, com galeria de imagens e vídeos, boards com trilha sonora e edição de áudio."
     },
     areas: ['apps'],
     tags: ["Tauri", "React", "Rust", "SQLite"],
@@ -401,8 +409,8 @@ export const PROJECTS: Project[] = [
     page: {
       slug: "kino",
       intro: {
-        en: "Your music, images and videos in one place, on your PC. Kino reads your own folders: subfolders become playlists, and you can put pictures and songs together on boards.",
-        pt: "Suas músicas, imagens e vídeos num lugar só, no seu PC. O Kino lê as suas pastas: subpastas viram playlists, e dá para juntar imagens e músicas em boards."
+        en: "Your music, images and videos in one place, on your PC. Kino reads your own folders: subfolders become playlists, and you can put pictures and songs together on boards. Coming soon to Windows.",
+        pt: "Suas músicas, imagens e vídeos num lugar só, no seu PC. O Kino lê as suas pastas: subpastas viram playlists, e dá para juntar imagens e músicas em boards. Em breve para Windows."
       },
       features: {
         en: ["Folders become playlists, and organizing in the app organizes the disk", "Player with queue, keyboard shortcuts and synced lyrics", "Gallery for images, GIFs and videos, read without moving anything", "Boards that play a soundtrack during the slideshow", "Audio editor and multitrack mixer"],
