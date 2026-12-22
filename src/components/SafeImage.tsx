@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Loader2, ImageOff } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
-  fallbackIcon?: React.ReactNode;
   containerClassName?: string;
 }
 
@@ -11,7 +10,6 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   alt,
   className,
   containerClassName,
-  fallbackIcon,
   ...props
 }) => {
   const [isLoading, setIsLoading] = useState(true);

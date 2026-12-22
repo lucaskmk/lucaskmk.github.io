@@ -17,7 +17,6 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
-  --color-silver: #c0c0c0;
 }
 
 @layer base {

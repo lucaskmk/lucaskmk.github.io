@@ -69,17 +69,21 @@ const LightboxDialog: React.FC<LightboxDialogProps> = ({ image, onClose, lang })
   React.useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
+    const page = document.getElementById('root')!;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onCloseRef.current();
     };
 
     document.body.style.overflow = 'hidden';
+    // The dialog lives outside #root, so this keeps Tab from reaching the page behind it
+    page.inert = true;
     window.addEventListener('keydown', onKey);
     closeRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKey);
+      page.inert = false;
       previouslyFocused?.focus();
     };
   }, []);
