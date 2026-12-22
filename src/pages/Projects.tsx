@@ -19,6 +19,9 @@ const AREAS: { id: WheelId; name: Record<Lang, string>; icon: LucideIcon }[] = [
 
 const UNIT_ANGLE = 360 / AREAS.length;
 
+// Any step, even negative or after several turns, as an index of AREAS
+const wrap = (step: number) => (step % AREAS.length + AREAS.length) % AREAS.length;
+
 const projectsIn = (area: WheelId) =>
   area === 'all' ? PROJECTS : PROJECTS.filter((p) => p.areas.includes(area));
 
@@ -49,55 +52,47 @@ export default function Projects() {
   const isDragging = React.useRef(false);
   const swipeEnd = React.useRef<number | undefined>(undefined);
 
-  // Track activeIndex in a ref so the motion listener doesn't need it as a dependency
-  const activeIndexRef = React.useRef(activeIndex);
-  React.useEffect(() => { activeIndexRef.current = activeIndex; }, [activeIndex]);
-
-  // Keep the area in the URL, so Back from a project page returns to it
+  // Keep the area in the URL, so Back from a project page returns to it. The wait skips
+  // the areas a spin only passes by (browsers limit how often the URL can change)
   React.useEffect(() => {
     const { id } = AREAS[activeIndex];
-    setSearchParams(id === 'all' ? {} : { area: id }, { replace: true });
+    const timer = window.setTimeout(() => setSearchParams(id === 'all' ? {} : { area: id }, { replace: true }), 200);
+    return () => window.clearTimeout(timer);
   }, [activeIndex]);
 
-  // Sync activeIndex with rotation for real-time feedback while dragging
-  React.useEffect(() => {
-    return rotation.on('change', (v) => {
-      if (isDragging.current) {
-        currentStep.current = Math.round(-v / UNIT_ANGLE);
-        const normalizedRotation = (-v % 360 + 360) % 360;
-        const index = Math.round(normalizedRotation / UNIT_ANGLE) % AREAS.length;
-        if (index !== activeIndexRef.current) {
-          activeIndexRef.current = index;
-          setActiveIndex(index);
-        }
-      }
-    });
-  }, [rotation]);
+  // The active area is always the one at the front, whatever is moving the wheel
+  React.useEffect(() => rotation.on('change', (v) => setActiveIndex(wrap(Math.round(-v / UNIT_ANGLE)))), [rotation]);
 
-  const rotateTo = (step: number) => {
+  const rotateTo = (step: number, spin = false) => {
     // A click right after a swipe wins over the swipe's own snap
     window.clearTimeout(swipeEnd.current);
     isDragging.current = false;
+    const distance = Math.abs(step - currentStep.current);
     currentStep.current = step;
-    setActiveIndex((step % AREAS.length + AREAS.length) % AREAS.length);
     if (reduceMotion) rotation.set(-step * UNIT_ANGLE);
+    else if (spin) animate(rotation, -step * UNIT_ANGLE, { duration: 0.8 + distance * 0.08, ease: [0.15, 0.7, 0.25, 1] });
     else animate(rotation, -step * UNIT_ANGLE, { type: 'spring', stiffness: 300, damping: 30 });
   };
 
-  // Shortest way around the wheel to a given index
-  const stepsTo = (index: number) =>
-    ((index - activeIndex + AREAS.length / 2) % AREAS.length + AREAS.length) % AREAS.length - AREAS.length / 2;
+  // Shortest way around the wheel from one step to a given index
+  const stepsTo = (index: number, from = activeIndex) => wrap(index - from + Math.floor(AREAS.length / 2)) - Math.floor(AREAS.length / 2);
 
-  const rotateToIndex = (index: number) => rotateTo(currentStep.current + Math.round(stepsTo(index)));
+  const rotateToIndex = (index: number) => rotateTo(currentStep.current + stepsTo(index, currentStep.current));
 
-  const onPan = (_: unknown, info: { delta: { x: number } }) => {
+  const dragBy = (degrees: number) => {
     isDragging.current = true;
     rotation.stop();
-    rotation.set(rotation.get() + info.delta.x * 0.4);
+    rotation.set(rotation.get() + degrees);
+    currentStep.current = Math.round(-rotation.get() / UNIT_ANGLE);
   };
 
-  const onPanEnd = () => {
-    rotateTo(Math.round(-rotation.get() / UNIT_ANGLE));
+  const onPan = (_: unknown, info: { delta: { x: number } }) => dragBy(info.delta.x * 0.4);
+
+  // A normal swipe stops at the nearest area; a strong flick (px/s) keeps spinning, up to two turns
+  const onPanEnd = (_?: unknown, info?: { velocity: { x: number } }) => {
+    const speed = info?.velocity.x ?? 0;
+    const extra = Math.min(AREAS.length * 2, Math.max(0, Math.floor((Math.abs(speed) - 1500) / 200)));
+    rotateTo(currentStep.current - Math.sign(speed) * extra, extra > 0);
     // Small delay before clearing isDragging to prevent accidental clicks
     isDragging.current = true;
     setTimeout(() => { isDragging.current = false; }, 50);
@@ -111,9 +106,9 @@ export default function Projects() {
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault(); // otherwise the browser may go back or forward a page
-      isDragging.current = true;
-      rotation.stop();
-      rotation.set(rotation.get() - e.deltaX * 0.25);
+      // Big steps in the middle of a swipe mean a strong one, which spins faster
+      const strong = isDragging.current && Math.abs(e.deltaX) > 40;
+      dragBy(-e.deltaX * (strong ? 0.5 : 0.25));
       // The browser doesn't say when the swipe ends, so a short pause counts as the end
       window.clearTimeout(swipeEnd.current);
       swipeEnd.current = window.setTimeout(onPanEnd, 120);
