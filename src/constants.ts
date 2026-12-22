@@ -266,6 +266,36 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/lucaskmk/EP2"
   },
   {
+    title: { en: "Private Cloud with OpenStack", pt: "Nuvem Privada com OpenStack" },
+    description: {
+      en: "Multi-tenant environments, SDN virtual networks, and Keystone identity management, with a focus on isolation and security.",
+      pt: "Ambientes multi-tenant, redes virtuais SDN e gerenciamento de identidade com Keystone, com foco em isolamento e segurança."
+    },
+    areas: ['cloud'],
+    tags: ["OpenStack", "SDN", "Linux"],
+    date: "2024"
+  },
+  {
+    title: { en: "Bare-Metal Provisioning", pt: "Provisionamento Bare-Metal" },
+    description: {
+      en: "Automated infrastructure for hardware management and orchestration of distributed applications using MAAS and Juju.",
+      pt: "Infraestrutura automatizada para gerenciamento de hardware e orquestração de aplicações distribuídas com MAAS e Juju."
+    },
+    areas: ['cloud'],
+    tags: ["MAAS", "Juju", "Infrastructure"],
+    date: "2024"
+  },
+  {
+    title: { en: "Terraform Automation (IaC)", pt: "Automação com Terraform (IaC)" },
+    description: {
+      en: "Declarative infrastructure provisioning scripts with full idempotency and environment standardization.",
+      pt: "Scripts declarativos de provisionamento de infraestrutura, com idempotência completa e padronização de ambientes."
+    },
+    areas: ['cloud'],
+    tags: ["Terraform", "IaC"],
+    date: "2024"
+  },
+  {
     title: { en: "MPU6050 Firmware Driver", pt: "Driver de Firmware MPU6050" },
     description: {
       en: "C library for accelerometer and gyroscope reading via I2C, integrated with an RTOS (tasks and semaphores) on Raspberry Pi Pico.",
@@ -298,6 +328,15 @@ export const PROJECTS: Project[] = [
     tags: ["CAD", "3D Modeling", "Technical Drawing"],
     date: "2024",
     reportUrl: "images/projects/desenho-tecnico-indicar.pdf"
+  },
+  {
+    title: { en: "ALU & FSM Logic", pt: "Lógica de ULA e FSM" },
+    description: {
+      en: "Hardware-level design and implementation of an arithmetic logic unit and finite state machines.",
+      pt: "Projeto e implementação em nível de hardware de uma unidade lógica e aritmética e de máquinas de estados finitos."
+    },
+    areas: ['hardware'],
+    tags: ["VHDL", "Digital Logic"]
   },
   {
     title: { en: "MyShelf", pt: "MyShelf" },
