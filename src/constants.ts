@@ -119,7 +119,8 @@ export const PROJECTS: Project[] = [
     areas: ['data'],
     tags: ["Python", "Quant Finance", "Backtesting"],
     date: "2025",
-    repoUrl: "https://github.com/lucaskmk/Otimiza-o-de-Portf-lio-com-HERC"
+    repoUrl: "https://github.com/lucaskmk/Otimiza-o-de-Portf-lio-com-HERC",
+    reportUrl: "images/projects/apresentacao-hrp-herc.pdf"
   },
   {
     title: { en: "Triage System — Organizational Network Diagnosis", pt: "Sistema de Triagem — Diagnóstico de Redes Organizacionais" },
