@@ -186,6 +186,8 @@ export default function Certificates() {
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 md:px-6 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-widest transition-all ${
                 activeCategory === cat 

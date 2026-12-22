@@ -39,7 +39,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const handleNavClick = (path: string) => {
     if (location.pathname === path) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -60,12 +61,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav aria-label={lang === 'en' ? 'Main' : 'Principal'} className="hidden md:flex items-center gap-8">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
                   onClick={() => handleNavClick(link.path)}
+                  aria-current={isCurrent(link.path) ? 'page' : undefined}
                   className={`text-sm font-medium transition-colors hover:text-white ${
                     isCurrent(link.path) ? 'text-white' : 'text-neutral-400'
                   }`}

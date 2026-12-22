@@ -73,10 +73,10 @@ export default function Projects() {
   };
 
   // Shortest way around the wheel to a given index
-  const rotateToIndex = (index: number) => {
-    const diff = ((index - activeIndex + AREAS.length / 2) % AREAS.length + AREAS.length) % AREAS.length - AREAS.length / 2;
-    rotateTo(currentStep.current + Math.round(diff));
-  };
+  const stepsTo = (index: number) =>
+    ((index - activeIndex + AREAS.length / 2) % AREAS.length + AREAS.length) % AREAS.length - AREAS.length / 2;
+
+  const rotateToIndex = (index: number) => rotateTo(currentStep.current + Math.round(stepsTo(index)));
 
   const onPan = (_: unknown, info: { delta: { x: number } }) => {
     isDragging.current = true;
@@ -133,6 +133,8 @@ export default function Projects() {
                     type="button"
                     aria-label={area.name[lang]}
                     aria-pressed={isActive}
+                    // Areas on the back of the wheel are invisible, so Tab skips them
+                    tabIndex={Math.abs(stepsTo(index)) * UNIT_ANGLE > 90 ? -1 : 0}
                     whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => { if (!isDragging.current) rotateToIndex(index); }}
