@@ -24,6 +24,8 @@
   /* Keep the scrollbar space reserved so content never shifts sideways */
   html {
     scrollbar-gutter: stable;
+    /* No elastic scroll: it lifts the page and shows the fixed waves below the footer */
+    overscroll-behavior-y: none;
   }
 
   html, body {
