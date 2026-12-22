@@ -91,6 +91,30 @@ export default function Projects() {
     rotateTo(Math.round(-rotation.get() / UNIT_ANGLE));
   };
 
+  // Two-finger sideways swipe on a touchpad; vertical scrolling still moves the page
+  const wheelRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const el = wheelRef.current;
+    if (!el) return;
+    let idle: number | undefined;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); // otherwise the browser may go back or forward a page
+      isDragging.current = true;
+      rotation.stop();
+      rotation.set(rotation.get() - e.deltaX * 0.25);
+      // The browser doesn't say when the swipe ends, so a short pause counts as the end
+      window.clearTimeout(idle);
+      idle = window.setTimeout(onPanEnd, 120);
+    };
+    // React's onWheel is passive and can't preventDefault
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      window.clearTimeout(idle);
+      el.removeEventListener('wheel', onWheel);
+    };
+  }, [rotation, reduceMotion]);
+
   const activeArea = AREAS[activeIndex];
   const activeProjects = projectsIn(activeArea.id);
   const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 90 : 150;
@@ -107,7 +131,7 @@ export default function Projects() {
 
       {/* 3D wheel of areas */}
       <section className="mb-10 md:mb-14">
-        <div className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none">
+        <div ref={wheelRef} className="relative h-[170px] md:h-[240px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none">
           <motion.div onPan={onPan} onPanEnd={onPanEnd} className="absolute inset-0 z-0" />
 
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
