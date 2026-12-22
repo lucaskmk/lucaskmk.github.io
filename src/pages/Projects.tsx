@@ -130,8 +130,9 @@ export default function Projects() {
     if (g?.id !== e.pointerId) return;
     const last = g.points[g.points.length - 1];
     if (g.dragging) {
-      // The front of the wheel moves the same distance as the finger
-      dragBy((e.clientX - last.x) * 180 / (Math.PI * radius));
+      // The front of the wheel moves with the mouse; a bit less than a finger, whose swipes are longer
+      const ratio = e.pointerType === 'touch' ? 0.7 : 1;
+      dragBy((e.clientX - last.x) * ratio * 180 / (Math.PI * radius));
     } else {
       if (Math.abs(e.clientX - last.x) < 8) return; // a tap can shake a little
       g.dragging = true;
@@ -140,7 +141,8 @@ export default function Projects() {
     g.points.push({ x: e.clientX, t: e.timeStamp });
   };
 
-  // A short swipe moves one area; a fast one (px/s) keeps going, up to two turns
+  // A normal swipe moves one area, a slow drag stops at the nearest one and a strong flick (px/s)
+  // keeps going, up to two turns
   const onPointerEnd = (e: React.PointerEvent) => {
     const g = gesture.current;
     if (g?.id !== e.pointerId) return;
@@ -149,13 +151,18 @@ export default function Projects() {
     let speed = 0;
     // The browser cancels the touch when it turns out to be a vertical scroll
     if (g.dragging && e.type === 'pointerup') {
-      const from = g.points.find((p) => e.timeStamp - p.t <= 100);
+      const recent = g.points.findIndex((p) => e.timeStamp - p.t <= 100);
+      // A slow phone may deliver the whole swipe as one late move: measure it from the point before
+      const from = g.points[Math.min(recent, g.points.length - 2)];
       if (from) speed = (from.x - e.clientX) / Math.max(e.timeStamp - from.t, 16) * 1000;
     }
-    const glide = Math.round(Math.max(0, Math.abs(speed) - 700) * 0.25 / (radius * Math.PI / 180 * UNIT_ANGLE));
-    let step = currentStep.current + Math.sign(speed) * Math.min(AREAS.length * 2, glide);
-    if (Math.abs(speed) > 150 && step === g.step) step += Math.sign(speed);
-    rotateTo(step, glide && -speed * 180 / (Math.PI * radius));
+    const direction = Math.sign(speed);
+    const dragged = (currentStep.current - g.step) * direction;
+    const isStrong = Math.abs(speed) > 1500;
+    let steps = dragged;
+    if (isStrong) steps = Math.max(dragged, Math.min(AREAS.length * 2, 2 + Math.floor((Math.abs(speed) - 1500) / 250)));
+    else if (Math.abs(speed) > 150 && (e.timeStamp - g.points[0].t < 400 || dragged === 0)) steps = 1;
+    rotateTo(direction ? g.step + steps * direction : currentStep.current, isStrong ? -speed * 180 / (Math.PI * radius) : 0);
     ignoreClick();
   };
 
