@@ -8,6 +8,7 @@ import { AREA_INFO, PROJECT_AREAS } from '../areas';
 import { projectLinks } from '../projectLinks';
 import { useLang } from '../useLang';
 import PageHeader from '../components/PageHeader';
+import { projectLinkClass } from '../ui';
 
 type WheelId = 'all' | ProjectArea;
 
@@ -204,13 +205,11 @@ export default function Projects() {
   );
 }
 
-const LINK_CLASS = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/10 transition-colors';
-
 const ProjectCard: React.FC<{ project: Project; showArea: boolean; lang: Lang }> = ({ project, showArea, lang }) => {
   const links = projectLinks(project, lang);
 
   return (
-    <article className="flex flex-col h-full p-5 md:p-6 rounded-2xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10 transition-colors">
+    <article className="relative isolate flex flex-col h-full p-5 md:p-6 rounded-2xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10 transition-colors">
       <div className="flex items-start justify-between gap-4">
         <div>
           {showArea && (
@@ -239,13 +238,13 @@ const ProjectCard: React.FC<{ project: Project; showArea: boolean; lang: Lang }>
         <div className="mt-auto pt-4">
           <div className="flex flex-wrap gap-1 pt-3 border-t border-white/5 -ml-2.5">
             {project.page && (
-              <Link to={`/projects/${project.page.slug}`} className={LINK_CLASS}>
+              <Link to={`/projects/${project.page.slug}`} className={projectLinkClass(true)}>
                 <FileText size={14} />
                 {lang === 'en' ? 'Project page' : 'Página do projeto'}
               </Link>
             )}
-            {links.map(({ href, label, icon: Icon }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+            {links.map(({ href, label, icon: Icon, main }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={projectLinkClass(main)}>
                 <Icon size={14} />
                 {label}
               </a>

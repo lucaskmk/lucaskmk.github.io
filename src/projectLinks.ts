@@ -23,7 +23,8 @@ export function projectLinks(project: Project, lang: Lang = 'en') {
     ['live', project.liveUrl],
     ['report', typeof project.reportUrl === 'object' ? project.reportUrl[lang] : project.reportUrl],
   ];
-  return urls
-    .filter((entry): entry is [LinkKind, string] => Boolean(entry[1]))
-    .map(([kind, href]) => ({ href, label: LINK_LABELS[lang][kind], icon: LINK_ICONS[kind] }));
+  const links = urls.filter((entry): entry is [LinkKind, string] => Boolean(entry[1]));
+  // Clicking the card opens the project page, else the report, else the first link
+  const main = project.page ? undefined : project.reportUrl ? 'report' : links[0]?.[0];
+  return links.map(([kind, href]) => ({ href, label: LINK_LABELS[lang][kind], icon: LINK_ICONS[kind], main: kind === main }));
 }

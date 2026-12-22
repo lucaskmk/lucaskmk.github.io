@@ -11,7 +11,7 @@ import { projectLinks } from '../projectLinks';
 import type { AreaId } from '../types';
 import { CertificateLightbox, useCertificateViewer } from '../components/CertificateLightbox';
 import PageHeader from '../components/PageHeader';
-import { CARD, CARD_HEADER, CARD_ICON, CARD_TITLE, LABEL } from '../ui';
+import { CARD, CARD_HEADER, CARD_ICON, CARD_TITLE, LABEL, projectLinkClass } from '../ui';
 
 // To update the CVs, replace the PDFs in public/cv keeping these exact file names
 const CV_URL = {
@@ -142,7 +142,7 @@ const FeaturedProjects: React.FC<{ lang: Lang }> = ({ lang }) => {
         className="flex gap-3 overflow-x-auto snap-x snap-mandatory overscroll-x-contain -mx-6 px-6 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible sm:mx-0 sm:px-0 md:gap-4"
       >
         {FEATURED_PROJECTS.map((project) => (
-          <article key={project.title.en} className="w-[85%] shrink-0 snap-start sm:w-auto flex flex-col p-4 md:p-5 rounded-2xl bg-white/[0.04] border border-white/[0.06]">
+          <article key={project.title.en} className="w-[85%] shrink-0 snap-start sm:w-auto relative isolate flex flex-col p-4 md:p-5 rounded-2xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10 transition-colors">
             <p className={`${LABEL} mb-1.5`}>{AREA_INFO[project.areas[0]].name[lang]}</p>
             <h4 className="font-display font-medium text-white text-sm md:text-base leading-snug">{project.title[lang]}</h4>
             <ul className="mt-2 pl-4 list-disc text-xs md:text-sm text-neutral-400 space-y-1">
@@ -150,21 +150,18 @@ const FeaturedProjects: React.FC<{ lang: Lang }> = ({ lang }) => {
             </ul>
             <div className="mt-auto pt-3 flex flex-wrap gap-1 -ml-2.5">
               {project.page && (
-                <Link
-                  to={`/projects/${project.page.slug}`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
-                >
+                <Link to={`/projects/${project.page.slug}`} className={projectLinkClass(true)}>
                   <FileText size={14} />
                   {lang === 'en' ? 'Project page' : 'Página do projeto'}
                 </Link>
               )}
-              {projectLinks(project, lang).map(({ href, label, icon: Icon }) => (
+              {projectLinks(project, lang).map(({ href, label, icon: Icon, main }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
+                  className={projectLinkClass(main)}
                 >
                   <Icon size={14} />
                   {label}
