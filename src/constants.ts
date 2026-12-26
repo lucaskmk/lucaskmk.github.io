@@ -141,6 +141,17 @@ export const PROJECTS: Project[] = [
     reportUrl: "images/projects/relatorio-testes-ofensivos-ia.pdf"
   },
   {
+    title: { en: "secret-window", pt: "secret-window" },
+    description: {
+      en: "Claude Code skill for Windows that keeps API keys out of the chat. The agent opens a local window, the person pastes the key, and it goes straight to Windows Credential Manager. The agent only learns whether it was saved and whether the test request passed.",
+      pt: "Skill do Claude Code para Windows que mantém chaves de API fora do chat. O agente abre uma janela local, a pessoa cola a chave e ela vai direto para o Gerenciador de Credenciais do Windows. O agente só fica sabendo se foi salva e se a requisição de teste passou."
+    },
+    areas: ['cyber', 'ai'],
+    tags: ["PowerShell", "C#", "Windows", "AI Agents", "Security"],
+    date: "2026",
+    repoUrl: "https://github.com/lucaskmk/secret-window"
+  },
+  {
     title: { en: "Ollama AI Agent Demo", pt: "Agente de IA com Ollama" },
     description: {
       en: "Local AI agent using Ollama (LLaMA 3.2). Full tool-use loop with planning, self-correction, confirmation for risky operations, and persistent memory across sessions.",
@@ -151,6 +162,17 @@ export const PROJECTS: Project[] = [
     date: "2025",
     repoUrl: "https://github.com/lucaskmk/Ollama_AI-AgentDemo",
     demoUrl: "https://youtu.be/GWQIyWlHVg4"
+  },
+  {
+    title: { en: "agent-checks", pt: "agent-checks" },
+    description: {
+      en: "Five skills for coding agents, each one checking something the agent would otherwise guess: why a run went in circles, whether tests catch real bugs, what a repository would expose if published, whether code citations are true, and what breaks in PowerShell 5.1. No dependencies, with 60 tests run on Windows, Linux and macOS.",
+      pt: "Cinco skills para agentes de código, cada uma conferindo algo que o agente chutaria: por que uma execução andou em círculos, se os testes pegam bugs reais, o que um repositório exporia se fosse publicado, se as citações de código são verdadeiras e o que quebra no PowerShell 5.1. Sem dependências, com 60 testes rodando em Windows, Linux e macOS."
+    },
+    areas: ['ai', 'systems'],
+    tags: ["Node.js", "PowerShell", "AI Agents", "Testing", "GitHub Actions"],
+    date: "2026",
+    repoUrl: "https://github.com/lucaskmk/agent-checks"
   },
   {
     title: { en: "CloudPay — Serverless Payments on AWS", pt: "CloudPay — Pagamentos Serverless na AWS" },
